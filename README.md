@@ -22,6 +22,7 @@ Este README es la **guía de apoyo y referencia** de todo el proyecto: qué marc
 | [docs/03-quant-formulas-herramientas.md](docs/03-quant-formulas-herramientas.md) | **Quant finance aplicada**: conexión a Yahoo Finance y otras fuentes, código Python probado, fórmulas (rendimientos, riesgo, tamaño, series temporales, volatilidad, opciones, carteras, ML) y **cuándo usar cada una** |
 | [docs/04-escenarios.md](docs/04-escenarios.md) | **Cómo actuar** ante 24 escenarios de mercado, de posición y psicológicos; checklist y plantilla del plan |
 | [docs/05-niveles-analisis.md](docs/05-niveles-analisis.md) | **Niveles de análisis 1 / 2 / 3** y qué incluye cada uno |
+| [docs/06-junta-directiva.md](docs/06-junta-directiva.md) | **La Junta Directiva**: los 10 inversores como consejo de consulta. Repite fichas y marcaciones y añade por cada uno **cómo decide** (entrada, tamaño, stop, salida, cuándo no operar), **su carácter y cómo te habla**, qué te preguntaría y qué te reprocharía; roles, voto, mapas de acuerdos/desacuerdos y protocolo de comité de riesgo |
 | [CLAUDE.md](CLAUDE.md) | Instrucciones para que Claude aplique estos niveles y reglas en este repositorio |
 
 ## Los 10 inversores de referencia
@@ -35,6 +36,20 @@ Este README es la **guía de apoyo y referencia** de todo el proyecto: qué marc
 | George Soros | Linda Raschke |
 
 Nota: Buffett y Soros no son "de gráfico"; se incluyen por resultados y como contrapeso fundamental/macro. Gann y varias cifras del grupo no están verificadas de forma independiente: ver [02](docs/02-inversores.md).
+
+## La Junta Directiva (consulta)
+
+Los 10 inversores funcionan como **consejo al que se le hacen preguntas**: [docs/06-junta-directiva.md](docs/06-junta-directiva.md). Presidente de riesgo: Paul Tudor Jones (con veto); Gann es consultivo, sin voto; Soros hace de abogado del diablo.
+
+| Invocación | Qué hace |
+|---|---|
+| `junta: [pregunta]` | Responden los miembros relevantes, con síntesis y desacuerdos |
+| `junta completa: [pregunta]` | Los 10 |
+| `pregunta a Minervini: [pregunta]` | Solo ese miembro |
+| `junta en modo comité de riesgo: [operación]` | Jones, Druckenmiller, Buffett, Wyckoff y Raschke evalúan la operación |
+| `junta sobre [activo] nivel [1/2/3]` | Análisis del nivel indicado con la lectura de cada miembro |
+
+**Es una simulación de estilos inspirada en su trayectoria pública; no son ellos ni hay citas literales.** Sirve para forzar preguntas incómodas, no como autoridad. La unanimidad no es evidencia.
 
 ## Niveles de análisis (resumen)
 
