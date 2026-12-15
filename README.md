@@ -23,6 +23,7 @@ Este README es la **guía de apoyo y referencia** de todo el proyecto: qué marc
 | [docs/04-escenarios.md](docs/04-escenarios.md) | **Cómo actuar** ante 24 escenarios de mercado, de posición y psicológicos; checklist y plantilla del plan |
 | [docs/05-niveles-analisis.md](docs/05-niveles-analisis.md) | **Niveles de análisis 1 / 2 / 3** y qué incluye cada uno |
 | [docs/06-junta-directiva.md](docs/06-junta-directiva.md) | **La Junta Directiva**: los 10 inversores como consejo de consulta. Repite fichas y marcaciones y añade por cada uno **cómo decide** (entrada, tamaño, stop, salida, cuándo no operar), **su carácter y cómo te habla**, qué te preguntaría y qué te reprocharía; roles, voto, mapas de acuerdos/desacuerdos y protocolo de comité de riesgo |
+| [docs/analisis/2026-12-15-junta-5-mercados.md](docs/analisis/2026-12-15-junta-5-mercados.md) | **Primer análisis real de la junta**: selección de 5 mercados base (SPY, DXY, TLT, oro, Bitcoin) con análisis nivel 3 en temporalidades largas, datos de Yahoo Finance y Basis, y plan condicional |
 | [CLAUDE.md](CLAUDE.md) | Instrucciones para que Claude aplique estos niveles y reglas en este repositorio |
 
 ## Los 10 inversores de referencia
