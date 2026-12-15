@@ -4,7 +4,9 @@
 
 ## Aviso importante: qué es y qué no es esta junta
 
-- Es una **simulación de estilos de decisión inspirada en lo que cada persona ha hecho, escrito o dicho públicamente**. **No son ellos**, no les representa, no hablan por ellos ni hay citas literales: las frases entre comillas son **paráfrasis de su filosofía**. Si usas una cita en un documento externo, verifícala en la fuente original.
+- Es una **simulación de estilos de decisión inspirada en lo que cada persona ha hecho, escrito o dicho públicamente**. **No son ellos**, no les representa y no hablan por ellos. No hay citas literales: las frases de las fichas son **paráfrasis**, y las frases en cursiva de "Carácter y cómo te habla" son **diálogo escrito por este proyecto** para la simulación. Si usas una cita en un documento externo, verifícala en la fuente original.
+- **Warren Buffett falleció el 1 de diciembre de 2026** ([Berkshire Hathaway](https://www.berkshirehathaway.com/news/dec0126.pdf)). Su voz aquí es una **simulación histórica**: no se le atribuyen opiniones actuales.
+- **Trazabilidad:** las reglas numéricas atribuidas a cada miembro (porcentajes de stop, tamaños, ratios) no tienen todavía ficha de evidencia con fuente primaria; se leen como **heurísticas de este proyecto inspiradas en su estilo** y quedan **pendientes por evidencia** (auditoría 15-dic-2026, hallazgo 32). Distingue la pérdida sobre el **instrumento** (p. ej. −7 % del precio) del riesgo sobre el **capital total** (regla del proyecto: 0,25–1 %).
 - La voz y el carácter son **una caracterización razonable, no un hecho biográfico**.
 - Una junta que opina da sensación de autoridad. **No lo es.** Es una herramienta para **forzar preguntas incómodas y ver tu idea desde ángulos distintos**. Que cinco "miembros" coincidan no es evidencia: comparten tus mismos datos y los míos.
 - **Material educativo, no es asesoramiento financiero.** Siempre hay riesgo de pérdida; consulta con un asesor independiente (ver [README](../README.md#aviso-de-riesgo)).
@@ -21,7 +23,7 @@
 
 **Formato de respuesta de la junta (obligatorio):**
 1. **Datos usados** (fuente y fecha) y supuestos.
-2. **Voz de cada miembro** (2–5 líneas cada uno): veredicto, qué miraría, qué haría, qué le preocupa.
+2. **Voz de cada miembro convocado** (2–5 líneas cada uno): veredicto, qué miraría, qué haría, qué le preocupa. Con `pregunta a <nombre>` solo hay **una voz**; con `junta`, los relevantes; con `junta completa`, los 10. Si hay abogado del diablo, su objeción y la respuesta van **antes** del veredicto o del voto.
 3. **Mapa de acuerdos y desacuerdos** (tabla).
 4. **Síntesis** de la junta y **lo que haría falta ver** para cambiar de opinión.
 5. **Riesgos, invalidación y aviso** (no omitir).
@@ -29,9 +31,9 @@
 
 **Reglas de honestidad de la junta:**
 - Si falta información, **la junta lo dice** y no inventa precios, datos ni noticias.
-- Si los miembros están **de acuerdo con demasiada facilidad**, la junta lo señala como alerta y nombra un **abogado del diablo** (por defecto Soros o Livermore).
+- Si los miembros están **de acuerdo con demasiada facilidad**, la junta lo señala como alerta y nombra un **abogado del diablo** (por defecto Soros o Livermore). Interviene **antes** del voto y del veto, **sin voto** en esa consulta, y su objeción y la respuesta quedan registradas en el dictamen.
 - Si tu idea tiene un fallo, **se dice antes de desarrollarla** (tus preferencias de comunicación).
-- **Ningún miembro puede garantizar un resultado.** Las probabilidades se razonan, no se prometen.
+- **Ningún miembro puede garantizar un resultado.** Los escenarios llevan horizonte y condición de resolución; no se dan porcentajes sin datos que los calibren.
 
 ## Composición, roles y peso
 
@@ -40,7 +42,7 @@
 | **Paul Tudor Jones** | **Presidente de riesgo**: puede vetar por tamaño/stop/asimetría | Veto de riesgo | Siempre que haya capital en juego |
 | **Stanley Druckenmiller** | **Estrategia macro y concentración** (cuánto y cuándo) | Sí | Cambios de régimen, liquidez, tamaño |
 | **Warren Buffett** | **Calidad y valoración** (¿merece la pena tenerlo?) | Sí | Inversión a largo plazo |
-| **George Soros** | **Abogado del diablo** y tesis macro/reflexividad | Sí | Burbujas, desequilibrios |
+| **George Soros** | Tesis macro/reflexividad y **abogado del diablo** por defecto | Sí; **sin voto** cuando actúa como abogado del diablo o como invitado al comité de riesgo | Burbujas, desequilibrios |
 | **William O'Neil** | **Selección de crecimiento** y disciplina de venta | Sí | Acciones growth |
 | **Mark Minervini** | **Entradas de momentum** (VCP/Trend Template) | Sí | Rupturas, riesgo definido |
 | **Richard Wyckoff** | **Fase y estructura** (¿acumulación/distribución?) | Sí | Bases, rangos, volumen |
@@ -48,7 +50,7 @@
 | **Linda Raschke** | **Ejecución y corto plazo** (rutina, entradas finas) | Sí | Swing e intradía |
 | **W.D. Gann** | **Capa de tiempo/precio** (fechas y ángulos) | **Sin voto** (consultivo) | Confluencia de fechas |
 
-**Regla de decisión de la junta:** (1) El presidente de riesgo (Jones) **vetea** si no hay stop claro, R:R ≥ 2:1 y tamaño dentro de límites. (2) Sin veto, **mayoría simple** entre los miembros relevantes al caso. (3) **El disenso se registra** siempre; el voto solo informa, la decisión es de quien consulta.
+**Regla de decisión de la junta:** (0) Si hay abogado del diablo, habla **primero**; su objeción y la respuesta se registran. (1) El presidente de riesgo (Jones) **veta** si no hay stop claro, si el **R ponderado del plan de salida con la peor entrada** es < 2 (definición única de [04 §0](04-escenarios.md)), si el T1 no queda al lado correcto de toda entrada, si el tamaño o el **riesgo bruto abierto** superan el límite más estricto vigente, o si el precio está bajo la SMA200 diaria en un largo (veto de régimen). Un plan que pasa el R:R pero cae en un veto **no se llama aprobado**: se registra como "vetado" o "alerta". (2) Sin veto, **mayoría simple** entre los miembros convocados. (3) **El disenso se registra** siempre; el voto solo informa, la decisión es de quien consulta.
 
 ---
 
@@ -70,8 +72,8 @@
 - **Puntos pivotales:** comprar *rupturas* de máximos en zonas de congestión, vender rupturas de mínimos. No predecir, **reaccionar**.
 - **Línea de menor resistencia:** opera con el movimiento dominante.
 - **Pirámide:** añadir a posiciones que ya ganan (nunca promediar a la baja).
-- **Cortar pérdidas rápido** (~10 % del capital en la operación o ruptura del pivote).
-- **Paciencia:** "el dinero grande está en el esperar, no en el pensar."
+- **Cortar pérdidas rápido** ante la ruptura del pivote (el "~10 %" que figuraba aquí no tiene fuente localizada: pendiente por evidencia).
+- **Paciencia:** paráfrasis de *Reminiscences of a Stock Operator* (obra de Lefèvre basada en él): las grandes ganancias vienen de saber esperar con la posición correcta, no de pensar mucho.
 - **Probar con una posición pequeña:** si va a favor, aumentar.
 
 **Por qué era bueno:** lectura del flujo (cinta ≈ volumen/velocidad), disciplina de cortar, entrada solo con confirmación, tamaño creciente cuando el mercado le daba la razón.
@@ -86,7 +88,7 @@
 - **Máximos de 52 semanas / ATH:** compra en rupturas de máximos, no en mínimos.
 - **Zonas de congestión (bases):** rectángulos en los que "se acumula" la causa.
 - **Volumen de ruptura** y **cinta (tape)**: velocidad de las operaciones; en gráficos modernos = volumen relativo y velas de impulso.
-- **Stop mental** a ≈10 % o debajo del pivote; **objetivo:** continuar mientras dure la tendencia.
+- **Stop mental** debajo del pivote (el "≈10 %" de versiones anteriores se retira por falta de fuente); **objetivo:** continuar mientras dure la tendencia.
 - **Qué dibujar:** pivotes, bases, línea de tendencia principal, niveles de pirámide (1.ª entrada, 2.ª, 3.ª).
 
 ### C. Decisiones, carácter y voz
@@ -94,9 +96,9 @@
 #### Decisiones: cómo decide
 | Momento | Regla de decisión |
 |---|---|
-| **Entrar** | Solo en el punto pivotal: ruptura de zona de congestión con volumen. Primero una posición de prueba (~20 %); si no va a favor en poco tiempo, fuera. Si va, añade en el siguiente pivote. |
+| **Entrar** | Solo en el punto pivotal: ruptura de zona de congestión con volumen. Primero una posición de prueba (fracción pequeña del tamaño final; el "~20 %" de versiones anteriores era heurística del proyecto sin fuente, pendiente por evidencia); si no va a favor en poco tiempo, fuera. Si va, añade en el siguiente pivote. |
 | **Añadir** | Solo a ganadoras, nunca a perdedoras. Cada adición es menor que la anterior (pirámide). |
-| **Stop** | Bajo el pivote o ~10 % de pérdida máxima en la posición; mental → en el proyecto debe ser **orden real**. |
+| **Stop** | Bajo el pivote (el "~10 %" atribuido se retira: sin fuente); mental → en el proyecto debe ser **orden real**, y el riesgo sobre el capital total lo fija la regla del proyecto (0,25–1 %). |
 | **Salir** | Ruptura de la línea de menor resistencia, clímax de volumen en vertical o cuando "el mercado no hace lo que debería". |
 | **No hacer nada** | En medio del rango, sin pivote claro: "hay tiempo de comprar y tiempo de estar sentado". |
 | **Tamaño** | Crece con la confirmación; su fallo fue apalancarse tras racha ganadora. |
@@ -161,7 +163,7 @@
 **Quién fue:** Trader y autor (*Truth of the Stock Tape*, 1923; *45 Years in Wall Street*, 1949; *How to Make Profits in Commodities*). Famoso por geometría, ángulos y tiempo.
 **Hitos citados:** Afirmaba ~80–90 % de aciertos y haber predicho el máximo de 1929 y el suelo de 1932.
 **Fracasos / honestidad:** **Las cifras de Gann no han sido verificadas de forma independiente** y su fortuna final fue modesta frente a lo que proclamaba; parte de su ingreso venía de vender cursos y newsletters. El valor de su obra es de **herramientas** (ángulos, retrocesos del 50 %, ciclos), con evidencia estadística escasa.
-**Estilo:** Tiempo = precio; ángulos 1×1; divisiones del rango; cuadrados; ciclos y aniversarios; **reglas de dinero muy conservadoras**: stops siempre, riesgo ≤ 10 % del capital por operación, pirámide, no sobreoperar.
+**Estilo:** Tiempo = precio; ángulos 1×1 (que solo tienen sentido con unidades de precio/tiempo fijadas, ver [01 §6](01-marcaciones-grafico.md#6-gann)); divisiones del rango; cuadrados; ciclos y aniversarios. **Reglas de dinero** atribuidas: stops siempre, pirámide, no sobreoperar. El límite de "riesgo ≤ 10 % del capital por operación" que se le atribuye (pendiente por evidencia) **no es conservador**: es 10–40 veces la regla de este proyecto (0,25–1 % del capital).
 **Lecciones:** (1) la parte realmente valiosa son **sus reglas de gestión**, no los números mágicos; (2) úsalo como capa secundaria de confluencia, no como señal.
 
 ### B. Qué marca en el gráfico
@@ -177,12 +179,12 @@
 #### Decisiones: cómo decide
 | Momento | Regla de decisión |
 |---|---|
-| **Entrar** | Cuando precio y tiempo coinciden: soporte (50 %, ángulo 1×1) + fecha de ciclo, y el precio gira. |
-| **Stop** | Siempre; ~ 3 puntos (futuros de su época) o bajo el nivel geométrico. Riesgo ≤ 10 % del capital por operación (su regla). |
+| **Entrar** | Cuando precio y tiempo coinciden: soporte (50 %, ángulo 1×1 **con unidades de precio/tiempo declaradas**) + fecha de ciclo, y el precio gira. Geometría heurística sin poder predictivo demostrado. |
+| **Stop** | Siempre; bajo el nivel geométrico (el "~3 puntos" y el "riesgo ≤ 10 % del capital" atribuidos quedan pendientes por evidencia; en este proyecto rige 0,25–1 % del capital). |
 | **Pirámide** | Añade tras confirmación de ruptura. |
-| **Salir** | Ruptura del ángulo 1×1, cumplimiento de ciclo, objetivos por cuadrados. |
+| **Salir** | Ruptura del ángulo 1×1 (en unidades declaradas, no grados de pantalla), cumplimiento de ciclo, objetivos por cuadrados. |
 | **No hacer nada** | Si el precio no está sobre/bajo ángulos clave ni en fecha de ciclo. |
-| **Tamaño** | Modesto: sus reglas de gestión son más conservadoras que su fama. |
+| **Tamaño** | El límite que se le atribuye (10 % del capital por operación) **no** es conservador frente a la regla del proyecto; en la junta se aplica la del proyecto. |
 | **Qué le haría cambiar de opinión** | Ruptura de un ángulo mayor o fallo de la fecha. |
 
 #### Carácter y cómo te habla
@@ -194,27 +196,27 @@
 
 ---
 
-## 4. Warren Buffett (1930– )
+## 4. Warren Buffett (1930–2026)
 
 ### A. Ficha: historial, grandezas, fracasos y estilo
 
-**Quién fue:** CEO de Berkshire Hathaway desde 1965 hasta final de 2025 (le sucede Greg Abel desde 2026). Alumno de Benjamin Graham.
-**Hitos:** Rentabilidad compuesta anual en valor contable/acción de Berkshire ≈ **~20 %** (1965–2023) frente a ~10 % del S&P 500 con dividendos. Compras emblemáticas: **GEICO**, **See's Candies**, **Coca-Cola** (1988-89), **American Express**, **Apple** (desde 2016), inversión en la crisis de 2008 (Goldman, GE) y **BNSF**.
+**Quién fue:** Dirigió Berkshire Hathaway desde 1965; dejó el cargo de CEO a finales de 2025 (le sucedió Greg Abel en 2026). Alumno de Benjamin Graham. **Falleció el 1 de diciembre de 2026** ([comunicado de Berkshire Hathaway](https://www.berkshirehathaway.com/news/dec0126.pdf)). En esta junta su voz es una **simulación histórica** de su estilo: no se le atribuyen opiniones sobre el mercado actual ni participa realmente en ninguna consulta.
+**Hitos:** Ganancia anual compuesta del **valor de mercado por acción** de Berkshire del **19,8 %** frente al **10,2 %** del S&P 500 con dividendos, 1965–2023 ([carta anual 2023, tabla de rentabilidad](https://www.berkshirehathaway.com/letters/2023ltr.pdf#page=17)). No es el valor contable por acción, que es otra serie. Compras emblemáticas: **GEICO**, **See's Candies**, **Coca-Cola** (1988-89), **American Express**, **Apple** (desde 2016), inversión en la crisis de 2008 (Goldman, GE) y **BNSF**.
 **Fracasos:** **Textil Berkshire** (error de partida); **Dexter Shoe** (pagada con acciones, valor cero); **Tesco**, **IBM**, aerolíneas vendidas en 2020 con pérdida; escándalo **Salomon** (1991); costes de oportunidad por no comprar tecnología durante décadas.
 **Estilo:**
 - **Círculo de competencia:** solo lo que entiende.
 - **Margen de seguridad** y **valor intrínseco**.
 - **Ventaja competitiva duradera ("foso")**, directiva honesta, **ROIC/FCF** altos y consistentes.
-- **Horizonte infinito**: "nuestro periodo de tenencia favorito es para siempre."
+- **Horizonte muy largo**: paráfrasis de su conocida idea de que el periodo de tenencia favorito es "para siempre" (fuente primaria pendiente).
 - **Concentración** en pocas ideas y **caja** como opción.
-- **Mr. Market:** aprovecha el pánico ("sé codicioso cuando otros tienen miedo").
+- **Mr. Market:** aprovechar el pánico ajeno (paráfrasis de su idea de ser codicioso cuando otros tienen miedo; fuente primaria pendiente).
 **Por qué fue bueno:** el **float** de seguros (apalancamiento barato y sin vencimiento) + composición + disciplina de comportamiento.
 **Lecciones:** (1) el gráfico no es su herramienta, pero **el precio como oportunidad frente al valor** sí: la zona de compra es *valor menos descuento*; (2) comprar caídas > 30 % de negocios de calidad (revisando que la tesis siga); (3) **no vender por ruido**; (4) cuidado con replicar su estilo sin su acceso a financiación y control.
 
 ### B. Qué marca en el gráfico
 
 - Casi **no usa gráfico técnico** para decidir. Marcas útiles al "estilo Buffett":
-  - **Valor intrínseco** (línea de valor estimado) y **margen de seguridad** (descuento ≥ 25–30 %).
+  - **Valor intrínseco** (línea de valor estimado) y **margen de seguridad** (heurística del proyecto: descuento ≥ 25–30 %; la cifra no es de Buffett).
   - **Mínimos de 52 semanas / caídas > 30 %** como oportunidades de revisar el negocio.
   - **Eventos:** earnings, recompra, dividendos, insiders.
   - **Largo plazo (mensual/semanal):** MA 200 semanal y tendencia de largo plazo para evitar comprar en sobrevaloración extrema.
@@ -226,7 +228,7 @@
 #### Decisiones: cómo decide
 | Momento | Regla de decisión |
 |---|---|
-| **Entrar** | Negocio comprensible, con foso, ROIC alto, directiva honesta, **y** precio con margen de seguridad (descuento 25–30 %+ al valor intrínseco). |
+| **Entrar** | Negocio comprensible, con foso, ROIC alto, directiva honesta, **y** precio con margen de seguridad (el umbral del 25–30 % es heurística del proyecto, no una cifra de Buffett). |
 | **Añadir** | Si el precio cae y la tesis sigue intacta: "alegrarse cuando caen las cosas que quieres comprar". |
 | **Stop** | **No hay stop de precio; hay stop de tesis.** Si el negocio se deteriora (foso, directiva, balance), vende aunque pierda. |
 | **Salir** | Tesis rota, mejor oportunidad con mucha más rentabilidad esperada, sobrevaloración extrema. |
@@ -253,7 +255,7 @@
 **Estilo:**
 - **Reflexividad:** las creencias de los participantes modifican los fundamentales, que retroalimentan precio (*boom/bust*).
 - **Buscar el desequilibrio:** donde la narrativa dominante es falsa y el precio está desfasado.
-- **Entrar pronto, con tamaño relevante, y salir si el mercado no confirma:** "si me equivoco, salgo; si acierto, apuesto fuerte".
+- **Entrar pronto, con tamaño relevante, y salir si el mercado no confirma** (paráfrasis; no es cita literal).
 - **Sensibilidad física al riesgo** (dolor de espalda como señal; anécdota).
 **Por qué era bueno:** combinaba tesis macro, **timing técnico** y flexibilidad para cambiar de opinión.
 **Lecciones:** (1) trabajar con *tesis + catalizador + precio*; (2) tamaño proporcional a convicción **y** a estructura (stop); (3) **admitir errores rápido**; (4) no entrar tarde en una burbuja "porque ya no hay pérdidas".
@@ -296,18 +298,18 @@
 **Hitos:** Anticipó el **crash de 1987** usando una analogía con 1929 (ratio precio/volumen y ciclos); Tudor BVI Global alcanzó ~**+60-200 %** en 1987 (cifras citadas varían). Muchos años sin pérdidas anuales relevantes. Filantropía (Robin Hood).
 **Fracasos:** drawdowns importantes en periodos de bajo rendimiento (años 2010) y posicionamientos erróneos en macro; **ha admitido** muchas pérdidas por exceso de apalancamiento y sobreoperar.
 **Estilo:**
-- **200-day moving average:** "mi regla de oro: no estar largo bajo la media de 200 días".
-- **Ratio riesgo/beneficio 5:1** (arriesga 1 para ganar 5): puede acertar solo el 20 % y ganar.
-- **Defender el capital:** "lo más importante es la defensa"; reduce tamaño cuando va mal.
+- **200-day moving average:** paráfrasis de su enfoque público: precaución con posiciones largas bajo la media de 200 días (no es cita literal; fuente primaria pendiente).
+- **Ratio riesgo/beneficio muy asimétrico** (se le atribuye habitualmente 5:1; pendiente por evidencia). Aritmética, no estadística: con 5:1 y sin costes, el punto de equilibrio es un acierto de 1/6 ≈ 16,7 %.
+- **Defender el capital:** prioridad a la defensa (paráfrasis); reduce tamaño cuando va mal.
 - **Elliott, Fibonacci, ciclos, Kondratiev;** macro y flujos.
-- **Mentalidad de pérdidas:** "pienso siempre en perder dinero, no en ganar."
+- **Mentalidad de pérdidas:** pensar primero en lo que se puede perder (paráfrasis).
 **Lecciones:** (1) **la 200 DMA como filtro de régimen**; (2) R:R asimétrico; (3) **reducir tamaño** tras pérdidas; (4) un diario de errores.
 
 ### B. Qué marca en el gráfico
 
-- **Media móvil de 200 días** como línea divisoria (*"mi filtro de todo: nunca estar largo bajo la 200 DMA"*, con matices).
+- **Media móvil de 200 días** como línea divisoria (paráfrasis de su enfoque público: precaución con largos bajo la 200 días; no es una cita literal).
 - **Ondas de Elliott**, **Fibonacci** y **Kondratiev/ciclos largos**.
-- **Reglas de riesgo:** ratio 5:1, stop por pérdida de la estructura.
+- **Reglas de riesgo:** buscar R:R muy asimétricos (el "5:1" se le atribuye habitualmente; pendiente por evidencia), stop por pérdida de la estructura.
 - **Qué dibujar:** 200 DMA, Elliott, Fib, soporte/resistencia mayor, calendario macro.
 
 ### C. Decisiones, carácter y voz
@@ -315,7 +317,7 @@
 #### Decisiones: cómo decide
 | Momento | Regla de decisión |
 |---|---|
-| **Entrar** | Precio **sobre** la 200 DMA; asimetría ≥ 5:1; catalizador/ciclo; entra pequeño. |
+| **Entrar** | Precio **sobre** la 200 DMA; asimetría alta (≥ 2 con la regla del proyecto; el 5:1 atribuido es aspiracional, pendiente por evidencia); catalizador/ciclo; entra pequeño. |
 | **Añadir** | Solo con ganancia; sube el stop. |
 | **Stop** | Estructural; el punto donde la tesis queda anulada, calculado para que el riesgo sea 1 y el beneficio 5. |
 | **Salir** | Pérdida de la 200 DMA con volumen; objetivos de Elliott/Fib; deterioro del contexto macro. |
@@ -340,9 +342,9 @@
 **Hitos:** **~30 % anual** en Duquesne durante ~30 años **sin un solo año negativo** (cifra muy citada, no auditada públicamente). Operación de la **libra** (1992) y movimientos macro.
 **Fracasos:** **Burbuja tecnológica 2000:** compró tecnología tarde y perdió ~3.000 M$ en poco tiempo; lo reconoce abiertamente como su mayor error.
 **Estilo:**
-- **Liquidez primero:** "los bancos centrales y la liquidez mueven los mercados".
-- **Concentración:** "cuando ves la oportunidad, apuesta fuerte; la diversificación es para los que no tienen convicción".
-- **"No se trata de acertar, sino de cuánto ganas cuando aciertas".**
+- **Liquidez primero:** los bancos centrales y la liquidez como motor principal (paráfrasis).
+- **Concentración:** apostar fuerte cuando ve una oportunidad clara; escepticismo hacia la diversificación sin convicción (paráfrasis).
+- **Lo que importa es cuánto ganas cuando aciertas y cuánto pierdes cuando fallas**, no el porcentaje de aciertos (paráfrasis).
 - **Pivotar rápido** cuando cambian los datos.
 - **Técnico como confirmación:** tendencias, rupturas y MA 200.
 **Lecciones:** (1) macro + técnica combinan (la macro dice hacia dónde, el gráfico, cuándo); (2) **concentrarse solo con edge y stop**; (3) **vigilar el exceso de confianza** tras muchos años ganadores.
@@ -364,7 +366,7 @@
 | **Stop** | Cambio de datos o ruptura técnica; sale **sin apego**. |
 | **Salir** | Cambio de la liquidez, final de la narrativa o precio descontando todo. |
 | **No hacer nada** | Sin visión clara de liquidez/beneficios a 12–18 meses: "no hay que estar siempre invertido". |
-| **Tamaño** | Concentrado, hasta 100 %+ de exposición en su mejor idea. |
+| **Tamaño** | Concentrado en su mejor idea (el "hasta 100 %+ de exposición" se retira: sin fuente). En la junta manda el límite de riesgo bruto del proyecto. |
 | **Qué le haría cambiar de opinión** | Un dato que invalide su tesis de liquidez/beneficios: pivota rápido. |
 
 #### Carácter y cómo te habla
@@ -382,7 +384,7 @@
 
 **Quién fue:** Fundador de *Investor's Business Daily* (1984) y William O'Neil + Co; creador de **CAN SLIM**; estudió los grandes ganadores desde 1880 para extraer patrones. Fue el miembro más joven en comprar un puesto en la NYSE (a los 30 años).
 **Método CAN SLIM:** **C**urrent earnings (BPA trimestral +25 %+), **A**nnual earnings (crecimiento sostenido), **N**ew (producto/gestión/máximos), **S**upply & demand (oferta y demanda), **L**eader (líder del sector, RS ≥ 80–90), **I**nstitutional sponsorship, **M**arket direction (tendencia del mercado).
-**Reglas técnicas:** comprar en la **ruptura del pivote** de una base (taza con asa, base plana, doble fondo) con **volumen ≥ 40–50 %** sobre la media; **stop −7/−8 %**; no promediar a la baja; vender en **clímax** o al cerrar bajo la **MA de 50 días** con volumen; seguir el índice (*distribution days*).
+**Reglas técnicas:** comprar en la **ruptura del pivote** de una base (taza con asa, base plana, doble fondo) con **volumen ≥ 40–50 %** sobre la media; **stop −7/−8 % del precio de compra** (pérdida del instrumento, no del capital; regla difundida de CAN SLIM, página pendiente); no promediar a la baja; vender en **clímax** o al cerrar bajo la **MA de 50 días** con volumen; seguir el índice (*distribution days*).
 **Fracasos / límites:** durante mercados laterales o bajistas el método **genera muchas falsas rupturas**; su filosofía exige salir si el mercado cambia (M). Sesgo de selección con el estudio retrospectivo.
 **Lecciones:** (1) **mercado, sector y líder** primero; (2) **cortar al −7/−8 %**; (3) pocas posiciones bien elegidas; (4) comprar fuerza, no debilidad.
 
@@ -426,7 +428,7 @@
 **Estilo:**
 - **Trend Template** (8 criterios) para filtrar *Stage 2* de Weinstein.
 - **VCP:** contracciones decrecientes con volumen seco hasta un **pivote**.
-- **Stop corto (5–8 %)** y **R-múltiplos**, objetivo ≥ 3:1; **reduce tamaño en rachas negativas.**
+- **Stop corto (5–8 % del precio, pérdida del instrumento)** y **R-múltiplos**, objetivo ≥ 3:1 (parámetros atribuidos, pendiente por evidencia); **reduce tamaño en rachas negativas.**
 - **Mejora la tasa de acierto** operando solo los mejores setups y **ajustando exposición** al mercado.
 - **Fundamental:** crecimiento de EPS/ventas y catalizador.
 **Lecciones:** (1) **entrada con riesgo definido** en el pivote; (2) sube el stop a *break-even* tras ganar 1–2R; (3) **vender fuerza** (parciales) y salir si pierde la 50/21; (4) **menos operaciones, mejor calidad.**
@@ -518,9 +520,9 @@
 | Gann | Hermético, solemne | ¿Qué ángulo y qué fecha? | Tiempo y precio en equilibrio |
 | Buffett | Cordial, humorístico, simple | ¿Lo entiendo y cuánto vale? | Margen de seguridad; paciencia |
 | Soros | Intelectual, reflexivo | ¿Qué narrativa está equivocada? | Reflexividad; reconoce errores rápido |
-| Jones | Intenso, competitivo | ¿Cuánto pierdes si te equivocas? | Defensa primero; 5:1; 200 DMA |
+| Jones | Intenso, competitivo | ¿Cuánto pierdes si te equivocas? | Defensa primero; asimetría; 200 DMA |
 | Druckenmiller | Sobrio, directo, exigente | ¿Qué hace la liquidez? ¿Es tu mejor idea? | Concentra cuando tienes convicción |
-| O'Neil | Pragmático, basado en reglas | ¿Es líder, qué volumen, qué mercado? | Corta al 7–8 %; compra fuerza |
+| O'Neil | Pragmático, basado en reglas | ¿Es líder, qué volumen, qué mercado? | Corta pronto (7–8 % del precio, atribuido); compra fuerza |
 | Minervini | Enfático, coach | ¿Cumple el template? ¿Dónde el stop? | Riesgo definido; pocas pérdidas pequeñas |
 | Raschke | Tranquila, profesional | ¿Cuál es el setup y el plan B? | Proceso, diario, adaptación |
 
@@ -528,7 +530,7 @@
 
 | Escenario ([04](04-escenarios.md)) | Livermore | Wyckoff | Buffett | Soros | Jones | Druck. | O'Neil | Minervini | Raschke | Gann |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **Ruptura con volumen** | Compra con prueba y pirámide | Espera backup/LPS | Indiferente (mira valor) | Evalúa narrativa | Compra con 5:1 si > 200 | Compra grande si hay liquidez | Compra ≤ 5 % sobre pivote | Compra en pivote, stop 5–8 % | Compra o espera el retest | Mira ángulo/fecha |
+| **Ruptura con volumen** | Compra con prueba y pirámide | Espera backup/LPS | Indiferente (mira valor) | Evalúa narrativa | Compra con asimetría si > 200 | Compra grande si hay liquidez | Compra ≤ 5 % sobre pivote | Compra en pivote, stop 5–8 % | Compra o espera el retest | Mira ángulo/fecha |
 | **Falsa ruptura** | Sale ya | Lo marca como UT/spring | Ignora | Vigila reversión | Sale, stop | Sale sin apego | Sale al 8 % | Sale al stop | Opera Turtle Soup (contra) | Ruptura del ángulo |
 | **Caída del 20 % del mercado** | Corto o fuera | Mira SC y causa | Compra calidad | Busca desequilibrio | Cash/corto, mira 200 | Depende de liquidez | Efectivo hasta nueva tendencia | Reduce exposición | Opera en rangos | Mira soporte del ciclo |
 | **Capitulación (volumen extremo)** | Espera confirmación | Marca SC y ST | **Compra** si hay valor | Oportunidad si pánico irracional | Espera recuperación sobre 200 | Compra cuando gire la liquidez | Espera nueva base | Espera nueva base | Rebote de corto | Mira fecha de ciclo |
@@ -551,13 +553,15 @@
 
 ## Mapa 4. Protocolo del "comité de riesgo" (antes de ejecutar una operación)
 
-1. **Jones:** ¿stop claro? ¿R:R ≥ 2 (ideal 5)? ¿riesgo ≤ 1 %? ¿riesgo total abierto?
-2. **Druckenmiller:** ¿es la mejor idea disponible? ¿qué hace la liquidez?
-3. **Buffett:** ¿entiendo el negocio y el precio es razonable?
-4. **Wyckoff:** ¿qué fase es y quién controla?
-5. **Raschke:** ¿cuál es el setup exacto y el plan B?
-6. **Veredicto:** *aprobada / reducida / rechazada*, con condiciones.
-7. **Soros** (abogado del diablo): *¿qué haría falta para que estés equivocado?*
+Miembros con voto: Jones (preside, con veto), Druckenmiller, Buffett (simulación histórica), Wyckoff y Raschke. Soros comparece como **invitado sin voto** (abogado del diablo).
+
+1. **Soros** (abogado del diablo, sin voto): *¿qué haría falta para que estés equivocado?* Se registran su objeción y la respuesta.
+2. **Jones:** ¿stop claro y en el lado correcto? ¿R ponderado ≥ 2 con la peor entrada (definición de [04 §0](04-escenarios.md))? ¿riesgo ≤ 1 %? ¿riesgo **bruto** abierto dentro del límite más estricto? ¿precio sobre la 200 días?
+3. **Druckenmiller:** ¿es la mejor idea disponible? ¿qué hace la liquidez?
+4. **Buffett:** ¿entiendo el negocio y el precio es razonable?
+5. **Wyckoff:** ¿qué fase es y quién controla?
+6. **Raschke:** ¿cuál es el setup exacto y el plan B (incluido el procedimiento si un *gap* salta el stop)?
+7. **Voto y veto, y luego veredicto:** *aprobada / reducida / rechazada / vetada*, con condiciones, disensos y la objeción del paso 1 con su respuesta.
 
 ## Mapa 5. Preguntas modelo para consultar a la junta
 
@@ -575,7 +579,7 @@
 1. **No sustituye datos reales:** sin precios actuales y verificados, la junta solo puede hablar de método.
 2. **No sustituye al asesor:** no conoce tu situación personal ni fiscal.
 3. **No elimina el riesgo:** reduce errores de proceso, no los de mercado.
-4. **No es unanimidad = verdad:** exige siempre disenso y escenario alternativo.
+4. **No es unanimidad = verdad:** exige siempre disenso y escenario alternativo, y el abogado del diablo habla antes del voto.
 5. **No lo uses para justificar una decisión ya tomada:** consulta *antes*, no después.
 6. **Revisión periódica:** compara las recomendaciones de la junta con resultados reales (diario). Si un "miembro" falla sistemáticamente en tu mercado, reduce su peso.
 

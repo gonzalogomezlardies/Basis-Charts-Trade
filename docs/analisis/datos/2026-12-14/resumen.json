@@ -1,0 +1,1054 @@
+{
+ "corte": "2026-12-14",
+ "metadata": "2026-12-15T19:17:08+00:00",
+ "proveedor": "Yahoo Finance via yfinance 1.8.0",
+ "correlacion_media_seleccion": 0.016580020097400845,
+ "correlaciones_seleccion": {
+  "SPY": {
+   "SPY": 1.0,
+   "DX-Y.NYB": -0.034,
+   "TLT": 0.09,
+   "GLD": 0.233,
+   "BTC-USD": 0.396
+  },
+  "DX-Y.NYB": {
+   "SPY": -0.034,
+   "DX-Y.NYB": 1.0,
+   "TLT": -0.304,
+   "GLD": -0.395,
+   "BTC-USD": -0.075
+  },
+  "TLT": {
+   "SPY": 0.09,
+   "DX-Y.NYB": -0.304,
+   "TLT": 1.0,
+   "GLD": 0.115,
+   "BTC-USD": -0.044
+  },
+  "GLD": {
+   "SPY": 0.233,
+   "DX-Y.NYB": -0.395,
+   "TLT": 0.115,
+   "GLD": 1.0,
+   "BTC-USD": 0.182
+  },
+  "BTC-USD": {
+   "SPY": 0.396,
+   "DX-Y.NYB": -0.075,
+   "TLT": -0.044,
+   "GLD": 0.182,
+   "BTC-USD": 1.0
+  }
+ },
+ "niveles": {
+  "SPY": {
+   "ultimo": 697.429993,
+   "fecha": "2026-12-14",
+   "ultima_semana_cerrada": "2026-12-11",
+   "ultimo_mes_cerrado": "2026-11-30",
+   "sma50": 747.47479496,
+   "sma100": 755.5884967499999,
+   "sma200": 735.3940494200001,
+   "ema21": 725.2468439089471,
+   "sma40_semanal": 735.209748825,
+   "atr14_diario": 13.055037647092497,
+   "atr14_semanal": 24.00583314454829,
+   "rsi14_semanal": 41.414120243847904,
+   "max_cierre": 779.090027,
+   "max_intradia": 781.619995,
+   "fecha_max": "2026-10-06",
+   "swings_semanales_13_confirmados": [
+    {
+     "tipo": "maximo",
+     "fecha": "2023-02-03",
+     "precio": 418.31,
+     "confirmado": "2023-05-05"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2023-07-28",
+     "precio": 459.44,
+     "confirmado": "2023-10-27"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2023-10-27",
+     "precio": 409.21,
+     "confirmado": "2024-01-26"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2024-08-09",
+     "precio": 510.27,
+     "confirmado": "2024-11-08"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2025-02-21",
+     "precio": 613.23,
+     "confirmado": "2025-05-23"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2025-04-11",
+     "precio": 481.8,
+     "confirmado": "2025-07-11"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2026-04-03",
+     "precio": 629.28,
+     "confirmado": "2026-07-03"
+    }
+   ],
+   "provisionales_semanal_13": {
+    "minimo_provisional": [
+     "2026-11-20",
+     686.75
+    ],
+    "maximo_provisional": [
+     "2026-10-09",
+     781.62
+    ]
+   },
+   "fib_macro_log": {
+    "desde": [
+     "2026-03-31",
+     629.280029
+    ],
+    "hasta": [
+     "2026-10-06",
+     781.619995
+    ],
+    "niveles": {
+     "0.236": 742.6358,
+     "0.382": 719.4982,
+     "0.5": 701.3258,
+     "0.618": 683.6124,
+     "0.705": 670.8396,
+     "0.786": 659.1624
+    }
+   }
+  },
+  "DX-Y.NYB": {
+   "ultimo": 105.919998,
+   "fecha": "2026-12-14",
+   "ultima_semana_cerrada": "2026-12-11",
+   "ultimo_mes_cerrado": "2026-11-30",
+   "sma50": 103.05660035999999,
+   "sma100": 101.52890013,
+   "sma200": 100.55695021,
+   "ema21": 104.4211430324672,
+   "sma40_semanal": 100.643250325,
+   "atr14_diario": 0.5917087025619926,
+   "atr14_semanal": 1.141470968886348,
+   "rsi14_semanal": 75.94092256035267,
+   "max_cierre": 164.720001,
+   "max_intradia": 164.720001,
+   "fecha_max": "1985-02-25",
+   "swings_semanales_13_confirmados": [
+    {
+     "tipo": "maximo",
+     "fecha": "2023-03-10",
+     "precio": 105.88,
+     "confirmado": "2023-06-09"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2023-07-14",
+     "precio": 99.58,
+     "confirmado": "2023-10-13"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2023-10-06",
+     "precio": 107.35,
+     "confirmado": "2024-01-05"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2023-12-29",
+     "precio": 100.62,
+     "confirmado": "2024-03-29"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2024-04-19",
+     "precio": 106.52,
+     "confirmado": "2024-07-19"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2024-09-27",
+     "precio": 100.16,
+     "confirmado": "2024-12-27"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2025-01-17",
+     "precio": 110.18,
+     "confirmado": "2025-04-18"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2025-09-19",
+     "precio": 96.22,
+     "confirmado": "2025-12-19"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2025-11-21",
+     "precio": 100.4,
+     "confirmado": "2026-02-20"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2026-01-30",
+     "precio": 95.55,
+     "confirmado": "2026-05-01"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2026-06-26",
+     "precio": 101.8,
+     "confirmado": "2026-09-25"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2026-08-21",
+     "precio": 98.56,
+     "confirmado": "2026-11-20"
+    }
+   ],
+   "provisionales_semanal_13": {
+    "minimo_provisional": [
+     "2026-09-18",
+     99.07
+    ],
+    "maximo_provisional": [
+     "2026-12-11",
+     105.76
+    ]
+   },
+   "fib_macro_log": {
+    "desde": [
+     "1984-03-31",
+     126.18
+    ],
+    "hasta": [
+     "1985-02-25",
+     164.720001
+    ],
+    "niveles": {
+     "0.236": 154.6778,
+     "0.382": 148.7742,
+     "0.5": 144.1679,
+     "0.618": 139.7041,
+     "0.705": 136.5018,
+     "0.786": 133.5864
+    }
+   }
+  },
+  "TLT": {
+   "ultimo": 82.339996,
+   "fecha": "2026-12-14",
+   "ultima_semana_cerrada": "2026-12-11",
+   "ultimo_mes_cerrado": "2026-11-30",
+   "sma50": 80.43059960000001,
+   "sma100": 81.05029972,
+   "sma200": 83.506849855,
+   "ema21": 80.98737101384299,
+   "sma40_semanal": 83.35450002500001,
+   "atr14_diario": 0.7752179423648762,
+   "atr14_semanal": 1.9238429482962178,
+   "rsi14_semanal": 48.80573135209742,
+   "max_cierre": 171.570007,
+   "max_intradia": 179.699997,
+   "fecha_max": "2020-03-09",
+   "swings_semanales_13_confirmados": [
+    {
+     "tipo": "maximo",
+     "fecha": "2022-12-09",
+     "precio": 109.68,
+     "confirmado": "2023-03-10"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2023-03-03",
+     "precio": 98.88,
+     "confirmado": "2023-06-02"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2023-10-27",
+     "precio": 82.42,
+     "confirmado": "2024-01-26"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2023-12-29",
+     "precio": 100.57,
+     "confirmado": "2024-03-29"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2024-04-26",
+     "precio": 87.34,
+     "confirmado": "2024-07-26"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2024-09-20",
+     "precio": 101.64,
+     "confirmado": "2024-12-20"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2025-01-17",
+     "precio": 84.89,
+     "confirmado": "2025-04-18"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2025-04-04",
+     "precio": 94.09,
+     "confirmado": "2025-07-04"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2025-05-23",
+     "precio": 83.3,
+     "confirmado": "2025-08-22"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2025-10-24",
+     "precio": 92.19,
+     "confirmado": "2026-01-23"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2026-02-27",
+     "precio": 90.86,
+     "confirmado": "2026-05-29"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2026-06-26",
+     "precio": 87.79,
+     "confirmado": "2026-09-25"
+    }
+   ],
+   "provisionales_semanal_13": {
+    "minimo_provisional": [
+     "2026-10-09",
+     76.43
+    ],
+    "maximo_provisional": [
+     "2026-11-27",
+     82.81
+    ]
+   },
+   "fib_macro_log": {
+    "desde": [
+     "2018-11-30",
+     111.900002
+    ],
+    "hasta": [
+     "2020-03-09",
+     179.699997
+    ],
+    "niveles": {
+     "0.236": 160.6936,
+     "0.382": 149.956,
+     "0.5": 141.8042,
+     "0.618": 134.0955,
+     "0.705": 128.6817,
+     "0.786": 123.8379
+    }
+   }
+  },
+  "GLD": {
+   "ultimo": 335.359985,
+   "fecha": "2026-12-14",
+   "ultima_semana_cerrada": "2026-12-11",
+   "ultimo_mes_cerrado": "2026-11-30",
+   "sma50": 359.03939938,
+   "sma100": 377.66600032,
+   "sma200": 396.201299745,
+   "ema21": 343.9167976077708,
+   "sma40_semanal": 393.118000875,
+   "atr14_diario": 7.753724172593623,
+   "atr14_semanal": 19.7288932917504,
+   "rsi14_semanal": 38.58093446519764,
+   "max_cierre": 495.899994,
+   "max_intradia": 509.700012,
+   "fecha_max": "2026-01-29",
+   "swings_semanales_13_confirmados": [
+    {
+     "tipo": "minimo",
+     "fecha": "2022-11-04",
+     "precio": 150.57,
+     "confirmado": "2023-02-03"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2023-05-05",
+     "precio": 191.36,
+     "confirmado": "2023-08-04"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2023-10-06",
+     "precio": 168.3,
+     "confirmado": "2024-01-05"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2025-04-25",
+     "precio": 317.63,
+     "confirmado": "2025-07-25"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2026-01-30",
+     "precio": 509.7,
+     "confirmado": "2026-05-01"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2026-06-26",
+     "precio": 363.32,
+     "confirmado": "2026-09-25"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2026-08-28",
+     "precio": 429.42,
+     "confirmado": "2026-11-27"
+    }
+   ],
+   "provisionales_semanal_13": {
+    "minimo_provisional": [
+     "2026-11-27",
+     313.96
+    ],
+    "maximo_provisional": [
+     "2026-09-18",
+     403.15
+    ]
+   },
+   "fib_macro_log": {
+    "desde": [
+     "2023-10-31",
+     168.300003
+    ],
+    "hasta": [
+     "2026-01-29",
+     509.700012
+    ],
+    "niveles": {
+     "0.236": 392.4138,
+     "0.382": 333.7987,
+     "0.5": 292.8865,
+     "0.618": 256.9888,
+     "0.705": 233.3711,
+     "0.786": 213.3376
+    }
+   }
+  },
+  "BTC-USD": {
+   "ultimo": 45696.640625,
+   "fecha": "2026-12-14",
+   "ultima_semana_cerrada": "2026-12-11",
+   "ultimo_mes_cerrado": "2026-11-30",
+   "sma50": 63643.499453180004,
+   "sma100": 72724.1112891,
+   "sma200": 69562.93439455499,
+   "ema21": 52231.05195798599,
+   "sma40_semanal": 70542.25957045,
+   "atr14_diario": 3229.045274877405,
+   "atr14_semanal": 7798.96647036313,
+   "rsi14_semanal": 27.463790232958956,
+   "max_cierre": 124752.53125,
+   "max_intradia": 126198.070312,
+   "fecha_max": "2025-10-06",
+   "swings_semanales_13_confirmados": [
+    {
+     "tipo": "minimo",
+     "fecha": "2022-11-25",
+     "precio": 15599.0469,
+     "confirmado": "2023-02-24"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2023-07-14",
+     "precio": 31814.5156,
+     "confirmado": "2023-10-13"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2024-03-15",
+     "precio": 73750.0703,
+     "confirmado": "2024-06-14"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2024-08-09",
+     "precio": 49121.2383,
+     "confirmado": "2024-11-08"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2025-01-24",
+     "precio": 109114.8828,
+     "confirmado": "2025-04-25"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2025-04-11",
+     "precio": 74436.6797,
+     "confirmado": "2025-07-11"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2025-10-10",
+     "precio": 126198.0703,
+     "confirmado": "2026-01-09"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2026-02-06",
+     "precio": 60074.2031,
+     "confirmado": "2026-05-08"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2026-07-03",
+     "precio": 57747.7656,
+     "confirmado": "2026-10-02"
+    }
+   ],
+   "provisionales_semanal_13": {
+    "minimo_provisional": [
+     "2026-12-11",
+     40863.9297
+    ],
+    "maximo_provisional": [
+     "2026-09-25",
+     87363.7578
+    ]
+   },
+   "fib_macro_log": {
+    "desde": [
+     "2022-11-30",
+     15599.046875
+    ],
+    "hasta": [
+     "2025-10-06",
+     126198.070312
+    ],
+    "niveles": {
+     "0.236": 77050.4921,
+     "0.382": 56782.4383,
+     "0.5": 44368.5656,
+     "0.618": 34668.6348,
+     "0.705": 28903.1173,
+     "0.786": 24400.5917
+    }
+   }
+  },
+  "UUP": {
+   "ultimo": 30.299999,
+   "fecha": "2026-12-14",
+   "ultima_semana_cerrada": "2026-12-11",
+   "ultimo_mes_cerrado": "2026-11-30",
+   "sma50": 29.36659996,
+   "sma100": 28.81529995,
+   "sma200": 28.31955004,
+   "ema21": 29.832540382711,
+   "sma40_semanal": 28.359999950000002,
+   "atr14_diario": 0.14022559800497703,
+   "atr14_semanal": 0.3022990376987055,
+   "rsi14_semanal": 79.84563025452944,
+   "max_cierre": 30.67,
+   "max_intradia": 30.76,
+   "fecha_max": "2022-09-27",
+   "swings_semanales_13_confirmados": [
+    {
+     "tipo": "minimo",
+     "fecha": "2023-02-03",
+     "precio": 27.22,
+     "confirmado": "2023-05-05"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2023-06-02",
+     "precio": 27.4,
+     "confirmado": "2023-09-01"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2023-11-03",
+     "precio": 30.17,
+     "confirmado": "2024-02-02"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2023-12-29",
+     "precio": 26.92,
+     "confirmado": "2024-03-29"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2024-06-28",
+     "precio": 29.2,
+     "confirmado": "2024-09-27"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2024-08-30",
+     "precio": 27.93,
+     "confirmado": "2024-11-29"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2024-12-20",
+     "precio": 30.69,
+     "confirmado": "2025-03-21"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2025-07-04",
+     "precio": 26.81,
+     "confirmado": "2025-10-03"
+    },
+    {
+     "tipo": "maximo",
+     "fecha": "2025-11-21",
+     "precio": 28.45,
+     "confirmado": "2026-02-20"
+    },
+    {
+     "tipo": "minimo",
+     "fecha": "2026-01-30",
+     "precio": 26.4,
+     "confirmado": "2026-05-01"
+    }
+   ],
+   "provisionales_semanal_13": {
+    "minimo_provisional": [
+     "2026-09-18",
+     28.14
+    ],
+    "maximo_provisional": [
+     "2026-12-11",
+     30.27
+    ]
+   },
+   "fib_macro_log": {
+    "desde": [
+     "2021-01-31",
+     24.09
+    ],
+    "hasta": [
+     "2022-09-27",
+     30.76
+    ],
+    "niveles": {
+     "0.236": 29.0359,
+     "0.382": 28.018,
+     "0.5": 27.2215,
+     "0.618": 26.4476,
+     "0.705": 25.8911,
+     "0.786": 25.3836
+    }
+   }
+  }
+ },
+ "planes": [
+  {
+   "id": "SPY-L",
+   "vehiculo": "SPY",
+   "lado": "largo",
+   "gatillo": "cierre semanal > SMA200 diaria",
+   "stop": 685.0,
+   "entrada_rango": "735.39–745.0",
+   "objetivos": [
+    781.62
+   ],
+   "R_por_objetivo_peor_mejor": [
+    [
+     0.61,
+     0.92
+    ]
+   ],
+   "R_ponderado_peor": 0.61,
+   "R_ponderado_mejor": 0.92,
+   "riesgo_por_unidad_pct_peor": 8.05,
+   "T1_valido": true,
+   "pasa_regla": false
+  },
+  {
+   "id": "SPY-C",
+   "vehiculo": "SPY",
+   "lado": "corto",
+   "gatillo": "cierre semanal < 686,75 (mínimo provisional 20-nov)",
+   "stop": 712.0,
+   "entrada_rango": "675.0–686.75",
+   "objetivos": [
+    629.28
+   ],
+   "R_por_objetivo_peor_mejor": [
+    [
+     1.24,
+     2.28
+    ]
+   ],
+   "R_ponderado_peor": 1.24,
+   "R_ponderado_mejor": 2.28,
+   "riesgo_por_unidad_pct_peor": 5.48,
+   "T1_valido": true,
+   "pasa_regla": false
+  },
+  {
+   "id": "UUP-L",
+   "vehiculo": "UUP",
+   "lado": "largo",
+   "gatillo": "retroceso a SMA50–EMA21 de UUP con vela de rechazo",
+   "stop": 28.1,
+   "entrada_rango": "29.37–29.83",
+   "objetivos": [
+    30.76
+   ],
+   "R_por_objetivo_peor_mejor": [
+    [
+     0.54,
+     1.09
+    ]
+   ],
+   "R_ponderado_peor": 0.54,
+   "R_ponderado_mejor": 1.09,
+   "riesgo_por_unidad_pct_peor": 5.8,
+   "T1_valido": true,
+   "pasa_regla": false
+  },
+  {
+   "id": "TLT-L",
+   "vehiculo": "TLT",
+   "lado": "largo",
+   "gatillo": "retroceso a SMA50–EMA21 con vela de rechazo",
+   "stop": 76.0,
+   "entrada_rango": "80.43–80.99",
+   "objetivos": [
+    87.79,
+    90.86
+   ],
+   "R_por_objetivo_peor_mejor": [
+    [
+     1.36,
+     1.66
+    ],
+    [
+     1.98,
+     2.35
+    ]
+   ],
+   "R_ponderado_peor": 1.67,
+   "R_ponderado_mejor": 2.01,
+   "riesgo_por_unidad_pct_peor": 6.16,
+   "T1_valido": true,
+   "pasa_regla": false
+  },
+  {
+   "id": "GLD-L",
+   "vehiculo": "GLD",
+   "lado": "largo",
+   "gatillo": "barrido bajo 313,96 y cierre semanal de vuelta por encima (spring)",
+   "stop": 294.23,
+   "entrada_rango": "313.96–318.0",
+   "objetivos": [
+    359.04,
+    396.2,
+    429.42
+   ],
+   "R_por_objetivo_peor_mejor": [
+    [
+     1.73,
+     2.28
+    ],
+    [
+     3.29,
+     4.17
+    ],
+    [
+     4.69,
+     5.85
+    ]
+   ],
+   "R_ponderado_peor": 3.23,
+   "R_ponderado_mejor": 4.1,
+   "riesgo_por_unidad_pct_peor": 7.47,
+   "T1_valido": true,
+   "pasa_regla": true
+  },
+  {
+   "id": "BTC-A",
+   "vehiculo": "BTC-USD",
+   "lado": "largo",
+   "gatillo": "zona actual 44.000–46.000 con vela de rechazo",
+   "stop": 39500.0,
+   "entrada_rango": "44000.0–46000.0",
+   "objetivos": [
+    52231.0,
+    63643.0,
+    73750.07
+   ],
+   "R_por_objetivo_peor_mejor": [
+    [
+     0.96,
+     1.83
+    ],
+    [
+     2.71,
+     4.37
+    ],
+    [
+     4.27,
+     6.61
+    ]
+   ],
+   "R_ponderado_peor": 2.65,
+   "R_ponderado_mejor": 4.27,
+   "riesgo_por_unidad_pct_peor": 14.13,
+   "T1_valido": true,
+   "pasa_regla": true
+  },
+  {
+   "id": "BTC-B",
+   "vehiculo": "BTC-USD",
+   "lado": "largo",
+   "gatillo": "cierre semanal > EMA21 diaria",
+   "stop": 44432.0,
+   "entrada_rango": "52231.0–54000.0",
+   "objetivos": [
+    63643.0,
+    73750.07
+   ],
+   "R_por_objetivo_peor_mejor": [
+    [
+     1.01,
+     1.46
+    ],
+    [
+     2.06,
+     2.76
+    ]
+   ],
+   "R_ponderado_peor": 1.54,
+   "R_ponderado_mejor": 2.11,
+   "riesgo_por_unidad_pct_peor": 17.72,
+   "T1_valido": true,
+   "pasa_regla": false
+  }
+ ],
+ "validacion_datos": {
+  "SPY": {
+   "filas_entrada": 8527,
+   "duplicadas_eliminadas": 0,
+   "filas_nan_ohlc_eliminadas": 0,
+   "volumen_nan_puesto_a_0": 0,
+   "filas_precio_no_positivo_eliminadas": 0,
+   "filas_ohlc_imposibles_eliminadas": 0,
+   "filas_volumen_negativo_eliminadas": 0,
+   "filas_salida": 8527,
+   "tasa_eliminadas": 0.0
+  },
+  "QQQ": {
+   "filas_entrada": 6985,
+   "duplicadas_eliminadas": 0,
+   "filas_nan_ohlc_eliminadas": 0,
+   "volumen_nan_puesto_a_0": 0,
+   "filas_precio_no_positivo_eliminadas": 0,
+   "filas_ohlc_imposibles_eliminadas": 0,
+   "filas_volumen_negativo_eliminadas": 0,
+   "filas_salida": 6985,
+   "tasa_eliminadas": 0.0
+  },
+  "IWM": {
+   "filas_entrada": 6677,
+   "duplicadas_eliminadas": 0,
+   "filas_nan_ohlc_eliminadas": 0,
+   "volumen_nan_puesto_a_0": 0,
+   "filas_precio_no_positivo_eliminadas": 0,
+   "filas_ohlc_imposibles_eliminadas": 0,
+   "filas_volumen_negativo_eliminadas": 0,
+   "filas_salida": 6677,
+   "tasa_eliminadas": 0.0
+  },
+  "EFA": {
+   "filas_entrada": 6362,
+   "duplicadas_eliminadas": 0,
+   "filas_nan_ohlc_eliminadas": 0,
+   "volumen_nan_puesto_a_0": 0,
+   "filas_precio_no_positivo_eliminadas": 0,
+   "filas_ohlc_imposibles_eliminadas": 0,
+   "filas_volumen_negativo_eliminadas": 0,
+   "filas_salida": 6362,
+   "tasa_eliminadas": 0.0
+  },
+  "EEM": {
+   "filas_entrada": 5956,
+   "duplicadas_eliminadas": 0,
+   "filas_nan_ohlc_eliminadas": 0,
+   "volumen_nan_puesto_a_0": 0,
+   "filas_precio_no_positivo_eliminadas": 0,
+   "filas_ohlc_imposibles_eliminadas": 0,
+   "filas_volumen_negativo_eliminadas": 0,
+   "filas_salida": 5956,
+   "tasa_eliminadas": 0.0
+  },
+  "EWP": {
+   "filas_entrada": 7736,
+   "duplicadas_eliminadas": 0,
+   "filas_nan_ohlc_eliminadas": 0,
+   "volumen_nan_puesto_a_0": 0,
+   "filas_precio_no_positivo_eliminadas": 0,
+   "filas_ohlc_imposibles_eliminadas": 0,
+   "filas_volumen_negativo_eliminadas": 0,
+   "filas_salida": 7736,
+   "tasa_eliminadas": 0.0
+  },
+  "GLD": {
+   "filas_entrada": 5552,
+   "duplicadas_eliminadas": 0,
+   "filas_nan_ohlc_eliminadas": 0,
+   "volumen_nan_puesto_a_0": 0,
+   "filas_precio_no_positivo_eliminadas": 0,
+   "filas_ohlc_imposibles_eliminadas": 0,
+   "filas_volumen_negativo_eliminadas": 0,
+   "filas_salida": 5552,
+   "tasa_eliminadas": 0.0
+  },
+  "SLV": {
+   "filas_entrada": 5190,
+   "duplicadas_eliminadas": 0,
+   "filas_nan_ohlc_eliminadas": 0,
+   "volumen_nan_puesto_a_0": 0,
+   "filas_precio_no_positivo_eliminadas": 0,
+   "filas_ohlc_imposibles_eliminadas": 0,
+   "filas_volumen_negativo_eliminadas": 0,
+   "filas_salida": 5190,
+   "tasa_eliminadas": 0.0
+  },
+  "CL=F": {
+   "filas_entrada": 6606,
+   "duplicadas_eliminadas": 0,
+   "filas_nan_ohlc_eliminadas": 0,
+   "volumen_nan_puesto_a_0": 0,
+   "filas_ohlc_imposibles_eliminadas": 7,
+   "filas_volumen_negativo_eliminadas": 0,
+   "filas_salida": 6599,
+   "tasa_eliminadas": 0.0010596427490160432
+  },
+  "HG=F": {
+   "filas_entrada": 6602,
+   "duplicadas_eliminadas": 0,
+   "filas_nan_ohlc_eliminadas": 0,
+   "volumen_nan_puesto_a_0": 0,
+   "filas_precio_no_positivo_eliminadas": 0,
+   "filas_ohlc_imposibles_eliminadas": 300,
+   "filas_volumen_negativo_eliminadas": 0,
+   "filas_salida": 6302,
+   "tasa_eliminadas": 0.045440775522568866
+  },
+  "TLT": {
+   "filas_entrada": 6134,
+   "duplicadas_eliminadas": 0,
+   "filas_nan_ohlc_eliminadas": 0,
+   "volumen_nan_puesto_a_0": 0,
+   "filas_precio_no_positivo_eliminadas": 0,
+   "filas_ohlc_imposibles_eliminadas": 0,
+   "filas_volumen_negativo_eliminadas": 0,
+   "filas_salida": 6134,
+   "tasa_eliminadas": 0.0
+  },
+  "DX-Y.NYB": {
+   "filas_entrada": 14206,
+   "duplicadas_eliminadas": 0,
+   "filas_nan_ohlc_eliminadas": 0,
+   "volumen_nan_puesto_a_0": 0,
+   "filas_precio_no_positivo_eliminadas": 0,
+   "filas_ohlc_imposibles_eliminadas": 0,
+   "filas_volumen_negativo_eliminadas": 0,
+   "filas_salida": 14206,
+   "tasa_eliminadas": 0.0
+  },
+  "EURUSD=X": {
+   "filas_entrada": 5977,
+   "duplicadas_eliminadas": 0,
+   "filas_nan_ohlc_eliminadas": 0,
+   "volumen_nan_puesto_a_0": 0,
+   "filas_precio_no_positivo_eliminadas": 0,
+   "filas_ohlc_imposibles_eliminadas": 134,
+   "filas_volumen_negativo_eliminadas": 0,
+   "filas_salida": 5843,
+   "tasa_eliminadas": 0.02241927388321896
+  },
+  "BTC-USD": {
+   "filas_entrada": 4472,
+   "duplicadas_eliminadas": 0,
+   "filas_nan_ohlc_eliminadas": 0,
+   "volumen_nan_puesto_a_0": 0,
+   "filas_precio_no_positivo_eliminadas": 0,
+   "filas_ohlc_imposibles_eliminadas": 0,
+   "filas_volumen_negativo_eliminadas": 0,
+   "filas_salida": 4472,
+   "tasa_eliminadas": 0.0
+  },
+  "ETH-USD": {
+   "filas_entrada": 3323,
+   "duplicadas_eliminadas": 0,
+   "filas_nan_ohlc_eliminadas": 0,
+   "volumen_nan_puesto_a_0": 0,
+   "filas_precio_no_positivo_eliminadas": 0,
+   "filas_ohlc_imposibles_eliminadas": 0,
+   "filas_volumen_negativo_eliminadas": 0,
+   "filas_salida": 3323,
+   "tasa_eliminadas": 0.0
+  },
+  "XLE": {
+   "filas_entrada": 7037,
+   "duplicadas_eliminadas": 0,
+   "filas_nan_ohlc_eliminadas": 0,
+   "volumen_nan_puesto_a_0": 0,
+   "filas_precio_no_positivo_eliminadas": 0,
+   "filas_ohlc_imposibles_eliminadas": 0,
+   "filas_volumen_negativo_eliminadas": 0,
+   "filas_salida": 7037,
+   "tasa_eliminadas": 0.0
+  },
+  "XLK": {
+   "filas_entrada": 7037,
+   "duplicadas_eliminadas": 0,
+   "filas_nan_ohlc_eliminadas": 0,
+   "volumen_nan_puesto_a_0": 0,
+   "filas_precio_no_positivo_eliminadas": 0,
+   "filas_ohlc_imposibles_eliminadas": 0,
+   "filas_volumen_negativo_eliminadas": 0,
+   "filas_salida": 7037,
+   "tasa_eliminadas": 0.0
+  },
+  "XLU": {
+   "filas_entrada": 7037,
+   "duplicadas_eliminadas": 0,
+   "filas_nan_ohlc_eliminadas": 0,
+   "volumen_nan_puesto_a_0": 0,
+   "filas_precio_no_positivo_eliminadas": 0,
+   "filas_ohlc_imposibles_eliminadas": 0,
+   "filas_volumen_negativo_eliminadas": 0,
+   "filas_salida": 7037,
+   "tasa_eliminadas": 0.0
+  }
+ }
+}

@@ -1,0 +1,300 @@
+{
+ "descargado_utc": "2026-12-15T19:17:08+00:00",
+ "proveedor": "Yahoo Finance via yfinance 1.8.0",
+ "pandas": "3.0.5",
+ "parametros": {
+  "start": "1900-01-01",
+  "end": "2026-12-15",
+  "interval": "1d"
+ },
+ "corte": "ultima barra diaria fechada <= 2026-12-14 (end exclusivo)",
+ "series": {
+  "SPY": {
+   "nombre": "S&P 500 ETF",
+   "ajustado": {
+    "archivo": "SPY_ajustado.csv.gz",
+    "filas": 8527,
+    "desde": "1993-01-29",
+    "hasta": "2026-12-14"
+   },
+   "cotizado": {
+    "archivo": "SPY_cotizado.csv.gz",
+    "filas": 8527,
+    "desde": "1993-01-29",
+    "hasta": "2026-12-14"
+   }
+  },
+  "QQQ": {
+   "nombre": "Nasdaq 100 ETF",
+   "ajustado": {
+    "archivo": "QQQ_ajustado.csv.gz",
+    "filas": 6985,
+    "desde": "1999-03-10",
+    "hasta": "2026-12-14"
+   },
+   "cotizado": {
+    "archivo": "QQQ_cotizado.csv.gz",
+    "filas": 6985,
+    "desde": "1999-03-10",
+    "hasta": "2026-12-14"
+   }
+  },
+  "IWM": {
+   "nombre": "Russell 2000 ETF",
+   "ajustado": {
+    "archivo": "IWM_ajustado.csv.gz",
+    "filas": 6677,
+    "desde": "2000-05-26",
+    "hasta": "2026-12-14"
+   },
+   "cotizado": {
+    "archivo": "IWM_cotizado.csv.gz",
+    "filas": 6677,
+    "desde": "2000-05-26",
+    "hasta": "2026-12-14"
+   }
+  },
+  "EFA": {
+   "nombre": "Desarrollados ex-US ETF",
+   "ajustado": {
+    "archivo": "EFA_ajustado.csv.gz",
+    "filas": 6362,
+    "desde": "2001-08-27",
+    "hasta": "2026-12-14"
+   },
+   "cotizado": {
+    "archivo": "EFA_cotizado.csv.gz",
+    "filas": 6362,
+    "desde": "2001-08-27",
+    "hasta": "2026-12-14"
+   }
+  },
+  "EEM": {
+   "nombre": "Emergentes ETF",
+   "ajustado": {
+    "archivo": "EEM_ajustado.csv.gz",
+    "filas": 5956,
+    "desde": "2003-04-14",
+    "hasta": "2026-12-14"
+   },
+   "cotizado": {
+    "archivo": "EEM_cotizado.csv.gz",
+    "filas": 5956,
+    "desde": "2003-04-14",
+    "hasta": "2026-12-14"
+   }
+  },
+  "EWP": {
+   "nombre": "España ETF (proxy IBEX)",
+   "ajustado": {
+    "archivo": "EWP_ajustado.csv.gz",
+    "filas": 7736,
+    "desde": "1996-03-18",
+    "hasta": "2026-12-14"
+   },
+   "cotizado": {
+    "archivo": "EWP_cotizado.csv.gz",
+    "filas": 7736,
+    "desde": "1996-03-18",
+    "hasta": "2026-12-14"
+   }
+  },
+  "GLD": {
+   "nombre": "Oro ETF",
+   "ajustado": {
+    "archivo": "GLD_ajustado.csv.gz",
+    "filas": 5552,
+    "desde": "2004-11-18",
+    "hasta": "2026-12-14"
+   },
+   "cotizado": {
+    "archivo": "GLD_cotizado.csv.gz",
+    "filas": 5552,
+    "desde": "2004-11-18",
+    "hasta": "2026-12-14"
+   }
+  },
+  "SLV": {
+   "nombre": "Plata ETF",
+   "ajustado": {
+    "archivo": "SLV_ajustado.csv.gz",
+    "filas": 5190,
+    "desde": "2006-04-28",
+    "hasta": "2026-12-14"
+   },
+   "cotizado": {
+    "archivo": "SLV_cotizado.csv.gz",
+    "filas": 5190,
+    "desde": "2006-04-28",
+    "hasta": "2026-12-14"
+   }
+  },
+  "CL=F": {
+   "nombre": "Petróleo WTI futuro continuo",
+   "ajustado": {
+    "archivo": "CL_F_ajustado.csv.gz",
+    "filas": 6606,
+    "desde": "2000-08-23",
+    "hasta": "2026-12-14"
+   },
+   "cotizado": {
+    "archivo": "CL_F_cotizado.csv.gz",
+    "filas": 6606,
+    "desde": "2000-08-23",
+    "hasta": "2026-12-14"
+   }
+  },
+  "HG=F": {
+   "nombre": "Cobre futuro continuo",
+   "ajustado": {
+    "archivo": "HG_F_ajustado.csv.gz",
+    "filas": 6602,
+    "desde": "2000-08-30",
+    "hasta": "2026-12-14"
+   },
+   "cotizado": {
+    "archivo": "HG_F_cotizado.csv.gz",
+    "filas": 6602,
+    "desde": "2000-08-30",
+    "hasta": "2026-12-14"
+   }
+  },
+  "TLT": {
+   "nombre": "Bonos EEUU 20a+ ETF",
+   "ajustado": {
+    "archivo": "TLT_ajustado.csv.gz",
+    "filas": 6134,
+    "desde": "2002-07-30",
+    "hasta": "2026-12-14"
+   },
+   "cotizado": {
+    "archivo": "TLT_cotizado.csv.gz",
+    "filas": 6134,
+    "desde": "2002-07-30",
+    "hasta": "2026-12-14"
+   }
+  },
+  "DX-Y.NYB": {
+   "nombre": "Índice dólar DXY (ICE)",
+   "ajustado": {
+    "archivo": "DX-Y.NYB_ajustado.csv.gz",
+    "filas": 14206,
+    "desde": "1971-01-04",
+    "hasta": "2026-12-14"
+   },
+   "cotizado": {
+    "archivo": "DX-Y.NYB_cotizado.csv.gz",
+    "filas": 14206,
+    "desde": "1971-01-04",
+    "hasta": "2026-12-14"
+   }
+  },
+  "EURUSD=X": {
+   "nombre": "EURUSD",
+   "ajustado": {
+    "archivo": "EURUSD_X_ajustado.csv.gz",
+    "filas": 5977,
+    "desde": "2003-12-01",
+    "hasta": "2026-12-14"
+   },
+   "cotizado": {
+    "archivo": "EURUSD_X_cotizado.csv.gz",
+    "filas": 5977,
+    "desde": "2003-12-01",
+    "hasta": "2026-12-14"
+   }
+  },
+  "BTC-USD": {
+   "nombre": "Bitcoin en USD (Yahoo Finance, BTC-USD)",
+   "ajustado": {
+    "archivo": "BTC-USD_ajustado.csv.gz",
+    "filas": 4472,
+    "desde": "2014-09-17",
+    "hasta": "2026-12-14"
+   },
+   "cotizado": {
+    "archivo": "BTC-USD_cotizado.csv.gz",
+    "filas": 4472,
+    "desde": "2014-09-17",
+    "hasta": "2026-12-14"
+   }
+  },
+  "ETH-USD": {
+   "nombre": "Ethereum USD",
+   "ajustado": {
+    "archivo": "ETH-USD_ajustado.csv.gz",
+    "filas": 3323,
+    "desde": "2017-11-09",
+    "hasta": "2026-12-14"
+   },
+   "cotizado": {
+    "archivo": "ETH-USD_cotizado.csv.gz",
+    "filas": 3323,
+    "desde": "2017-11-09",
+    "hasta": "2026-12-14"
+   }
+  },
+  "XLE": {
+   "nombre": "Energía ETF",
+   "ajustado": {
+    "archivo": "XLE_ajustado.csv.gz",
+    "filas": 7037,
+    "desde": "1998-12-22",
+    "hasta": "2026-12-14"
+   },
+   "cotizado": {
+    "archivo": "XLE_cotizado.csv.gz",
+    "filas": 7037,
+    "desde": "1998-12-22",
+    "hasta": "2026-12-14"
+   }
+  },
+  "XLK": {
+   "nombre": "Tecnología ETF",
+   "ajustado": {
+    "archivo": "XLK_ajustado.csv.gz",
+    "filas": 7037,
+    "desde": "1998-12-22",
+    "hasta": "2026-12-14"
+   },
+   "cotizado": {
+    "archivo": "XLK_cotizado.csv.gz",
+    "filas": 7037,
+    "desde": "1998-12-22",
+    "hasta": "2026-12-14"
+   }
+  },
+  "XLU": {
+   "nombre": "Utilities ETF",
+   "ajustado": {
+    "archivo": "XLU_ajustado.csv.gz",
+    "filas": 7037,
+    "desde": "1998-12-22",
+    "hasta": "2026-12-14"
+   },
+   "cotizado": {
+    "archivo": "XLU_cotizado.csv.gz",
+    "filas": 7037,
+    "desde": "1998-12-22",
+    "hasta": "2026-12-14"
+   }
+  },
+  "UUP": {
+   "nombre": "ETF dólar (Invesco)",
+   "ajustado": {
+    "archivo": "UUP_ajustado.csv.gz",
+    "filas": 4980,
+    "desde": "2007-03-01",
+    "hasta": "2026-12-14"
+   },
+   "cotizado": {
+    "archivo": "UUP_cotizado.csv.gz",
+    "filas": 4980,
+    "desde": "2007-03-01",
+    "hasta": "2026-12-14"
+   }
+  }
+ },
+ "nota_ajuste": "'ajustado' = auto_adjust=True (dividendos y splits; usar para rendimientos). 'cotizado' = auto_adjust=False (precios negociados; usar para niveles, stops y órdenes).",
+ "nota_corte": "Última barra diaria 2026-12-14 para todos (end=2026-12-15 exclusivo). Para BTC-USD la barra diaria es UTC; para ETFs de EEUU, sesión regular."
+}

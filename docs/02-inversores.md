@@ -2,6 +2,8 @@
 
 > Fichas para usar como **referencia y espejo**, no como oráculo. Cifras de rentabilidad: son las más citadas públicamente; muchas son **autoreportadas o no auditadas** (se marca). Los resultados pasados no garantizan nada, y el sesgo de supervivencia es enorme: estudiamos a los que ganaron, no a los miles que usaron el mismo método y quebraron.
 
+> **Trazabilidad (auditoría 15-dic-2026, hallazgo 32):** las fichas todavía no tienen ficha de evidencia por afirmación (fuente primaria, página o minuto, cita corta). Por tanto: (1) las frases entre comillas de versiones anteriores se han convertido en **paráfrasis** sin comillas; (2) toda **regla numérica** atribuida (porcentajes de stop, ratios, tamaños) es **heurística de este proyecto inspirada en el estilo de la persona** y queda **pendiente por evidencia**, salvo que se cite fuente; (3) se distingue la pérdida sobre el **instrumento** (p. ej. −7 % del precio de compra) del riesgo sobre el **capital total** (regla del proyecto: 0,25–1 % por operación).
+
 **Criterio de selección:** 5 clásicos (método que fundó la disciplina) + 5 modernos, con foco en los que trabajan con gráficos. Se incluye uno puramente fundamental (Buffett) y uno macro (Soros) porque son los mejores históricos por resultado y porque sirven de contrapeso: el gráfico dice *cuándo*, el negocio y el macro dicen *qué* y *cuánto*.
 
 | # | Nombre | Época | Estilo | Uso del gráfico |
@@ -9,7 +11,7 @@
 | 1 | Jesse Livermore | 1877–1940 | Tendencia / especulación pura | Alto (pivotes, cinta) |
 | 2 | Richard Wyckoff | 1873–1934 | Estructura, oferta/demanda | Muy alto |
 | 3 | W.D. Gann | 1878–1955 | Tiempo-precio, geometría | Muy alto (verificación débil) |
-| 4 | Warren Buffett | 1930– | Valor, largo plazo | Bajo |
+| 4 | Warren Buffett | 1930–2026 | Valor, largo plazo | Bajo |
 | 5 | George Soros | 1930– | Macro discrecional, reflexividad | Medio |
 | 6 | Paul Tudor Jones | 1954– | Macro + técnico, riesgo defensivo | Alto |
 | 7 | Stanley Druckenmiller | 1953– | Macro + liquidez, concentración | Medio-alto |
@@ -35,8 +37,8 @@
 - **Puntos pivotales:** comprar *rupturas* de máximos en zonas de congestión, vender rupturas de mínimos. No predecir, **reaccionar**.
 - **Línea de menor resistencia:** opera con el movimiento dominante.
 - **Pirámide:** añadir a posiciones que ya ganan (nunca promediar a la baja).
-- **Cortar pérdidas rápido** (~10 % del capital en la operación o ruptura del pivote).
-- **Paciencia:** "el dinero grande está en el esperar, no en el pensar."
+- **Cortar pérdidas rápido** ante la ruptura del pivote (el "~10 %" que figuraba aquí no tiene fuente localizada: pendiente por evidencia).
+- **Paciencia:** paráfrasis de *Reminiscences of a Stock Operator* (obra de Lefèvre basada en él): las grandes ganancias vienen de saber esperar con la posición correcta, no de pensar mucho.
 - **Probar con una posición pequeña:** si va a favor, aumentar.
 
 **Por qué era bueno:** lectura del flujo (cinta ≈ volumen/velocidad), disciplina de cortar, entrada solo con confirmación, tamaño creciente cuando el mercado le daba la razón.
@@ -62,23 +64,23 @@
 **Quién fue:** Trader y autor (*Truth of the Stock Tape*, 1923; *45 Years in Wall Street*, 1949; *How to Make Profits in Commodities*). Famoso por geometría, ángulos y tiempo.
 **Hitos citados:** Afirmaba ~80–90 % de aciertos y haber predicho el máximo de 1929 y el suelo de 1932.
 **Fracasos / honestidad:** **Las cifras de Gann no han sido verificadas de forma independiente** y su fortuna final fue modesta frente a lo que proclamaba; parte de su ingreso venía de vender cursos y newsletters. El valor de su obra es de **herramientas** (ángulos, retrocesos del 50 %, ciclos), con evidencia estadística escasa.
-**Estilo:** Tiempo = precio; ángulos 1×1; divisiones del rango; cuadrados; ciclos y aniversarios; **reglas de dinero muy conservadoras**: stops siempre, riesgo ≤ 10 % del capital por operación, pirámide, no sobreoperar.
+**Estilo:** Tiempo = precio; ángulos 1×1 (que solo tienen sentido con unidades de precio/tiempo fijadas, ver [01 §6](01-marcaciones-grafico.md#6-gann)); divisiones del rango; cuadrados; ciclos y aniversarios. **Reglas de dinero** atribuidas: stops siempre, pirámide, no sobreoperar. El límite de "riesgo ≤ 10 % del capital por operación" que se le atribuye (pendiente por evidencia) **no es conservador**: es 10–40 veces la regla de este proyecto (0,25–1 % del capital).
 **Lecciones:** (1) la parte realmente valiosa son **sus reglas de gestión**, no los números mágicos; (2) úsalo como capa secundaria de confluencia, no como señal.
 
 ---
 
-## 4. Warren Buffett (1930– )
+## 4. Warren Buffett (1930–2026)
 
-**Quién fue:** CEO de Berkshire Hathaway desde 1965 hasta final de 2025 (le sucede Greg Abel desde 2026). Alumno de Benjamin Graham.
-**Hitos:** Rentabilidad compuesta anual en valor contable/acción de Berkshire ≈ **~20 %** (1965–2023) frente a ~10 % del S&P 500 con dividendos. Compras emblemáticas: **GEICO**, **See's Candies**, **Coca-Cola** (1988-89), **American Express**, **Apple** (desde 2016), inversión en la crisis de 2008 (Goldman, GE) y **BNSF**.
+**Quién fue:** Dirigió Berkshire Hathaway desde 1965; dejó el cargo de CEO a finales de 2025 (le sucedió Greg Abel en 2026). Alumno de Benjamin Graham. **Falleció el 1 de diciembre de 2026** ([comunicado de Berkshire Hathaway](https://www.berkshirehathaway.com/news/dec0126.pdf)). En la junta ([06](06-junta-directiva.md)) su voz es una **simulación histórica**: no se le atribuyen opiniones sobre el mercado actual.
+**Hitos:** Ganancia anual compuesta del **valor de mercado por acción** de Berkshire del **19,8 %** frente al **10,2 %** del S&P 500 con dividendos, 1965–2023 ([carta anual 2023, tabla de rentabilidad](https://www.berkshirehathaway.com/letters/2023ltr.pdf#page=17)). No es el valor contable por acción, que es otra serie. Compras emblemáticas: **GEICO**, **See's Candies**, **Coca-Cola** (1988-89), **American Express**, **Apple** (desde 2016), inversión en la crisis de 2008 (Goldman, GE) y **BNSF**.
 **Fracasos:** **Textil Berkshire** (error de partida); **Dexter Shoe** (pagada con acciones, valor cero); **Tesco**, **IBM**, aerolíneas vendidas en 2020 con pérdida; escándalo **Salomon** (1991); costes de oportunidad por no comprar tecnología durante décadas.
 **Estilo:**
 - **Círculo de competencia:** solo lo que entiende.
 - **Margen de seguridad** y **valor intrínseco**.
 - **Ventaja competitiva duradera ("foso")**, directiva honesta, **ROIC/FCF** altos y consistentes.
-- **Horizonte infinito**: "nuestro periodo de tenencia favorito es para siempre."
+- **Horizonte muy largo**: paráfrasis de su conocida idea de que el periodo de tenencia favorito es "para siempre" (fuente primaria pendiente).
 - **Concentración** en pocas ideas y **caja** como opción.
-- **Mr. Market:** aprovecha el pánico ("sé codicioso cuando otros tienen miedo").
+- **Mr. Market:** aprovechar el pánico ajeno (paráfrasis de su idea de ser codicioso cuando otros tienen miedo; fuente primaria pendiente).
 **Por qué fue bueno:** el **float** de seguros (apalancamiento barato y sin vencimiento) + composición + disciplina de comportamiento.
 **Lecciones:** (1) el gráfico no es su herramienta, pero **el precio como oportunidad frente al valor** sí: la zona de compra es *valor menos descuento*; (2) comprar caídas > 30 % de negocios de calidad (revisando que la tesis siga); (3) **no vender por ruido**; (4) cuidado con replicar su estilo sin su acceso a financiación y control.
 
@@ -92,7 +94,7 @@
 **Estilo:**
 - **Reflexividad:** las creencias de los participantes modifican los fundamentales, que retroalimentan precio (*boom/bust*).
 - **Buscar el desequilibrio:** donde la narrativa dominante es falsa y el precio está desfasado.
-- **Entrar pronto, con tamaño relevante, y salir si el mercado no confirma:** "si me equivoco, salgo; si acierto, apuesto fuerte".
+- **Entrar pronto, con tamaño relevante, y salir si el mercado no confirma** (paráfrasis; no es cita literal).
 - **Sensibilidad física al riesgo** (dolor de espalda como señal; anécdota).
 **Por qué era bueno:** combinaba tesis macro, **timing técnico** y flexibilidad para cambiar de opinión.
 **Lecciones:** (1) trabajar con *tesis + catalizador + precio*; (2) tamaño proporcional a convicción **y** a estructura (stop); (3) **admitir errores rápido**; (4) no entrar tarde en una burbuja "porque ya no hay pérdidas".
@@ -105,11 +107,11 @@
 **Hitos:** Anticipó el **crash de 1987** usando una analogía con 1929 (ratio precio/volumen y ciclos); Tudor BVI Global alcanzó ~**+60-200 %** en 1987 (cifras citadas varían). Muchos años sin pérdidas anuales relevantes. Filantropía (Robin Hood).
 **Fracasos:** drawdowns importantes en periodos de bajo rendimiento (años 2010) y posicionamientos erróneos en macro; **ha admitido** muchas pérdidas por exceso de apalancamiento y sobreoperar.
 **Estilo:**
-- **200-day moving average:** "mi regla de oro: no estar largo bajo la media de 200 días".
-- **Ratio riesgo/beneficio 5:1** (arriesga 1 para ganar 5): puede acertar solo el 20 % y ganar.
-- **Defender el capital:** "lo más importante es la defensa"; reduce tamaño cuando va mal.
+- **200-day moving average:** paráfrasis de su enfoque público: precaución con posiciones largas bajo la media de 200 días (no es cita literal; fuente primaria pendiente).
+- **Ratio riesgo/beneficio muy asimétrico** (se le atribuye habitualmente 5:1; pendiente por evidencia). Aritmética, no estadística: con 5:1 y sin costes, el punto de equilibrio es un acierto de 1/6 ≈ 16,7 %.
+- **Defender el capital:** prioridad a la defensa (paráfrasis); reduce tamaño cuando va mal.
 - **Elliott, Fibonacci, ciclos, Kondratiev;** macro y flujos.
-- **Mentalidad de pérdidas:** "pienso siempre en perder dinero, no en ganar."
+- **Mentalidad de pérdidas:** pensar primero en lo que se puede perder (paráfrasis).
 **Lecciones:** (1) **la 200 DMA como filtro de régimen**; (2) R:R asimétrico; (3) **reducir tamaño** tras pérdidas; (4) un diario de errores.
 
 ---
@@ -120,9 +122,9 @@
 **Hitos:** **~30 % anual** en Duquesne durante ~30 años **sin un solo año negativo** (cifra muy citada, no auditada públicamente). Operación de la **libra** (1992) y movimientos macro.
 **Fracasos:** **Burbuja tecnológica 2000:** compró tecnología tarde y perdió ~3.000 M$ en poco tiempo; lo reconoce abiertamente como su mayor error.
 **Estilo:**
-- **Liquidez primero:** "los bancos centrales y la liquidez mueven los mercados".
-- **Concentración:** "cuando ves la oportunidad, apuesta fuerte; la diversificación es para los que no tienen convicción".
-- **"No se trata de acertar, sino de cuánto ganas cuando aciertas".**
+- **Liquidez primero:** los bancos centrales y la liquidez como motor principal (paráfrasis).
+- **Concentración:** apostar fuerte cuando ve una oportunidad clara; escepticismo hacia la diversificación sin convicción (paráfrasis).
+- **Lo que importa es cuánto ganas cuando aciertas y cuánto pierdes cuando fallas**, no el porcentaje de aciertos (paráfrasis).
 - **Pivotar rápido** cuando cambian los datos.
 - **Técnico como confirmación:** tendencias, rupturas y MA 200.
 **Lecciones:** (1) macro + técnica combinan (la macro dice hacia dónde, el gráfico, cuándo); (2) **concentrarse solo con edge y stop**; (3) **vigilar el exceso de confianza** tras muchos años ganadores.
@@ -133,7 +135,7 @@
 
 **Quién fue:** Fundador de *Investor's Business Daily* (1984) y William O'Neil + Co; creador de **CAN SLIM**; estudió los grandes ganadores desde 1880 para extraer patrones. Fue el miembro más joven en comprar un puesto en la NYSE (a los 30 años).
 **Método CAN SLIM:** **C**urrent earnings (BPA trimestral +25 %+), **A**nnual earnings (crecimiento sostenido), **N**ew (producto/gestión/máximos), **S**upply & demand (oferta y demanda), **L**eader (líder del sector, RS ≥ 80–90), **I**nstitutional sponsorship, **M**arket direction (tendencia del mercado).
-**Reglas técnicas:** comprar en la **ruptura del pivote** de una base (taza con asa, base plana, doble fondo) con **volumen ≥ 40–50 %** sobre la media; **stop −7/−8 %**; no promediar a la baja; vender en **clímax** o al cerrar bajo la **MA de 50 días** con volumen; seguir el índice (*distribution days*).
+**Reglas técnicas:** comprar en la **ruptura del pivote** de una base (taza con asa, base plana, doble fondo) con **volumen ≥ 40–50 %** sobre la media; **stop −7/−8 % del precio de compra** (pérdida del instrumento, no del capital; regla difundida de CAN SLIM, página pendiente); no promediar a la baja; vender en **clímax** o al cerrar bajo la **MA de 50 días** con volumen; seguir el índice (*distribution days*).
 **Fracasos / límites:** durante mercados laterales o bajistas el método **genera muchas falsas rupturas**; su filosofía exige salir si el mercado cambia (M). Sesgo de selección con el estudio retrospectivo.
 **Lecciones:** (1) **mercado, sector y líder** primero; (2) **cortar al −7/−8 %**; (3) pocas posiciones bien elegidas; (4) comprar fuerza, no debilidad.
 
@@ -147,7 +149,7 @@
 **Estilo:**
 - **Trend Template** (8 criterios) para filtrar *Stage 2* de Weinstein.
 - **VCP:** contracciones decrecientes con volumen seco hasta un **pivote**.
-- **Stop corto (5–8 %)** y **R-múltiplos**, objetivo ≥ 3:1; **reduce tamaño en rachas negativas.**
+- **Stop corto (5–8 % del precio, pérdida del instrumento)** y **R-múltiplos**, objetivo ≥ 3:1 (parámetros atribuidos, pendiente por evidencia); **reduce tamaño en rachas negativas.**
 - **Mejora la tasa de acierto** operando solo los mejores setups y **ajustando exposición** al mercado.
 - **Fundamental:** crecimiento de EPS/ventas y catalizador.
 **Lecciones:** (1) **entrada con riesgo definido** en el pivote; (2) sube el stop a *break-even* tras ganar 1–2R; (3) **vender fuerza** (parciales) y salir si pierde la 50/21; (4) **menos operaciones, mejor calidad.**
@@ -175,7 +177,7 @@
 
 | Aspecto | Consenso entre los 10 | Divergencia |
 |---|---|---|
-| **Cortar pérdidas** | Todos (excepto Buffett: cortan *tesis*, no precio) | Buffett aguanta; O'Neil/Minervini/Livermore cortan al 7–10 % |
+| **Cortar pérdidas** | Todos (excepto Buffett: cortan *tesis*, no precio) | Buffett aguanta; O'Neil/Minervini cortan por % del precio del instrumento (atribuido, pendiente por evidencia); Livermore, por ruptura del pivote |
 | **Tamaño** | Más tamaño con edge y confirmación | Buffett/Soros/Druckenmiller concentrados; PTJ/Raschke repartidos |
 | **Con la tendencia** | Livermore, Wyckoff, O'Neil, Minervini, PTJ | Raschke y Wyckoff incluyen reversión en extremos |
 | **Papel del gráfico** | Timing/riesgo | Buffett casi nulo; Gann/Wyckoff máximo |
@@ -187,7 +189,7 @@
 1. Primero **supervivencia** (riesgo por operación pequeño y fijo).
 2. **Con la tendencia** del marco mayor; reversiones solo en zonas clave con confirmación.
 3. **Stop definido antes de entrar**; nunca mover el stop en contra.
-4. **R:R mínimo 2:1** (preferible 3:1+).
+4. **R:R mínimo 2** con la definición única de [04 §0](04-escenarios.md) (R ponderado del plan de salida, peor entrada).
 5. **Reducir tamaño tras pérdidas** y **aumentar tamaño solo tras confirmación**.
 6. **Registrar** cada operación y revisar.
 7. **Contexto** (mercado, sector, liquidez) antes del gráfico individual.

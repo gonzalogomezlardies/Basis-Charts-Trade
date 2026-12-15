@@ -64,6 +64,7 @@ La estructura es la base de todo lo demás. Se construye a partir de **swings (p
 ### 1.1 Qué es un swing
 - **Swing high (techo local):** vela cuyo máximo es mayor que los de *n* velas a cada lado (fractal de *n* = 2, 3, 5…).
 - **Swing low (suelo local):** simétrico.
+- **Confirmación causal (obligatoria):** como el fractal necesita *n* velas **posteriores**, un swing solo está confirmado cuando han **cerrado** esas *n* velas. Antes es un **mínimo/máximo provisional** y se etiqueta así. Ejemplo: en un análisis del 15-dic-2026, un mínimo semanal del 20-nov-2026 no puede ser fractal confirmado de orden 13 (harían falta 13 semanas posteriores), ni uno mensual de noviembre de orden 6. Anota la **fecha de confirmación** de cada swing ([03 §2.3](03-quant-formulas-herramientas.md#23-swings-causales-y-doble-suelo)). La barra semanal o mensual en curso no cuenta.
 - **Significancia:** un swing es "mayor" si su reacción posterior supera ~2–3 ATR o rompe el swing anterior. Marca primero los mayores (marco mensual/semanal), luego baja de marco.
 
 ### 1.2 Tendencia por estructura (Dow)
@@ -78,7 +79,7 @@ Marca con etiquetas **HH, HL, LH, LL** en cada swing. Dato que aporta: direcció
 
 ### 1.3 Soportes y resistencias (S/R) — cómo marcarlos
 1. Empieza en **mensual/semanal**: máximos y mínimos históricos, máximos/mínimos de 52 semanas, mínimos de cada ciclo.
-2. Busca **zonas de reacción repetida**: ≥2 toques con reacción >1 ATR (3 toques = nivel fuerte, pero cada toque debilita el nivel porque consume órdenes).
+2. Busca **zonas de reacción repetida**: ≥2 toques con reacción >1 ATR. (Heurística de lectura, sin muestra que la calibre: más toques dan más visibilidad al nivel, pero también se dice que cada toque lo debilita al consumir órdenes; ninguna de las dos afirmaciones está demostrada aquí).
 3. Dibuja una banda desde el cierre-cuerpo más cercano hasta el wick extremo.
 4. Registra en la etiqueta: fecha del primer toque, nº de toques, marco.
 5. **Cuántos:** 3–6 niveles visibles por encima y por debajo del precio actual. Si hay más, deja los de marcos mayores.
@@ -91,17 +92,17 @@ Marca con etiquetas **HH, HL, LH, LL** en cada swing. Dato que aporta: direcció
 |---|---|---|---|
 | **Suelo histórico / mínimo absoluto** | Mínimo más bajo de toda la serie o del ciclo | Línea/zona en el wick más bajo; etiqueta con fecha | Base de ciclo; romperlo = cambio de régimen |
 | **Suelo antiguo** | Mínimo de un ciclo/tendencia anterior, lejano en el tiempo | Zona gris-verde, etiqueta "antiguo + año" | Memoria de mercado: tenedores atrapados, órdenes institucionales; relevancia decae con la edad pero no desaparece, sobre todo si hubo mucho volumen |
-| **Suelo nuevo / reciente** | Último swing low confirmado | Zona verde sólida | Soporte táctico; su ruptura invalida la tendencia actual (HL) |
+| **Suelo nuevo / reciente** | Último swing low **confirmado** (si aún no lo está: "mínimo provisional") | Zona verde sólida; etiqueta con fecha de confirmación | Soporte táctico; su ruptura invalida la tendencia actual (HL) |
 | **Suelo intermedio / HL** | Mínimo más alto dentro de tendencia alcista | Etiqueta HL | Zona de compra en pullback |
-| **Doble suelo (W)** | Dos mínimos en zona (±1 ATR) separados ≥ 10–20 velas, con rebote entre ellos | Marca ambos mínimos, línea de cuello en el máximo intermedio; objetivo = cuello + (cuello − suelo) | Agotamiento vendedor; **confirma al romper el cuello con volumen**, no antes |
+| **Doble suelo (W)** | Dos mínimos **confirmados** en zona (±1 ATR) separados ≥ 10–20 velas, con rebote medible entre ellos (p. ej. ≥ 2 ATR) | Marca ambos mínimos, línea de cuello en el máximo intermedio; objetivo de proyección (heurístico) = cuello + (cuello − suelo) | **Candidato** hasta un cierre por encima del cuello; entonces **confirmado**, con fecha de señal = ese cierre, nunca la del mínimo |
 | **Doble suelo ascendente / descendente** | Segundo mínimo más alto (alcista, más fuerte) o más bajo (spring/trampa) | Igual; anota si el 2.º suelo tuvo menos volumen | Alto: demanda entra antes. Más bajo con recuperación rápida = *spring* tipo Wyckoff |
-| **Triple suelo** | Tres mínimos en la misma zona | Igual con cuello | Más fiable que el doble, mismo método |
+| **Triple suelo** | Tres mínimos en la misma zona | Igual con cuello | Mismo método que el doble; no hay aquí muestra que demuestre que sea más fiable |
 | **Suelo redondeado (cuenco)** | Transición gradual de bajista a alcista | Curva (usa línea de tendencia curva o varias) | Acumulación lenta |
 | **Suelo en V** | Reversión brusca sin base | Solo el extremo; confirmación = recuperación del 50 % de la caída | Capitulación (suele traer volumen climático) |
 | **Suelo de capitulación** | Mínimo con volumen extremo y mecha larga | Marca vela y volumen (≥2–3× medio) | Fin potencial de pánico; no es entrada automática |
 | **Suelo de rango** | Base de un rango lateral | Zona + rango completo | Compra en rango/ruptura |
 | **Suelo de gap** | Zona del gap alcista sin rellenar | Rectángulo del gap | Soporte si el gap es de ruptura |
-| **Suelo de volumen (HVN/POC)** | Nivel con gran volumen negociado | Del Volume Profile | Soporte por aceptación de precio |
+| **Suelo de volumen (HVN/POC)** | Nivel con gran volumen negociado | Solo de un Volume Profile **real** (operaciones o intradía fino); no de OHLCV diario | Zona de aceptación de precio |
 | **Suelo dinámico** | MA, VWAP, línea de tendencia, banda | Ver secciones 2–4 | Soporte que se mueve con el tiempo |
 | **Suelo de flip (ex-resistencia)** | Resistencia rota que ahora soporta | Naranja | Confirmación de ruptura válida si aguanta el retest |
 
@@ -124,7 +125,7 @@ Marca cada 1/5/10/50/100 según precio del activo (ej.: BTC cada 5 000/10 000; a
 |---|---|---|
 | **Línea de tendencia alcista** | Une ≥2 mínimos crecientes; 3.º toque confirma | Pendiente = ritmo; ruptura = pérdida de ritmo (no necesariamente de tendencia) |
 | **Línea de tendencia bajista** | Une ≥2 máximos decrecientes | Idem |
-| **Tendencia principal vs. secundaria** | Principal en semanal/mensual; secundaria en diario | Ángulo muy pronunciado (>45° en escala log) suele ser insostenible |
+| **Tendencia principal vs. secundaria** | Principal en semanal/mensual; secundaria en diario | La pendiente se mide en **precio por unidad de tiempo** (o % por periodo en log), no en grados de pantalla: el ángulo visible cambia con el zoom, la altura del gráfico y la escala |
 | **Canal paralelo** | Paralela a la línea de tendencia por el extremo opuesto | Rango dinámico; extremos = zonas de toma de beneficio / compra |
 | **Canal de regresión lineal** | Regresión de los cierres ± 1–2 desv. típicas | Desviación estadística respecto a la tendencia (reversión a la media) |
 | **Canal ascendente roto al alza** | Cierre sobre el techo del canal | Aceleración |
@@ -134,7 +135,7 @@ Marca cada 1/5/10/50/100 según precio del activo (ej.: BTC cada 5 000/10 000; a
 | **Triángulos** | Convergentes simétrico/ascendente/descendente | Compresión de volatilidad → expansión |
 | **Banderas / gallardetes** | Canal pequeño contra la tendencia tras impulso | Continuación; objetivo = asta |
 | **Rectángulo** | Rango horizontal | Acumulación/distribución |
-| **Líneas de ángulo** | 1:1, 1:2 (ver Gann) | Pendiente "natural" |
+| **Líneas de ángulo** | 1:1, 1:2 en unidades declaradas de precio por barra (ver Gann) | Referencia geométrica heurística; sin unidades fijadas no tiene significado |
 | **Línea de tendencia en oscilador** | Sobre RSI/MACD | Anticipa ruptura del precio |
 
 **Cuántas:** 1 tendencia mayor + 1 menor por marco; elimina las que ya no se respetan.
@@ -164,7 +165,7 @@ Marca cada 1/5/10/50/100 según precio del activo (ej.: BTC cada 5 000/10 000; a
 | **Media del precio de Anclaje (AVWAP)** | Ver §4 | Coste medio de un grupo | Soporte/resistencia dinámico |
 
 ### 3.2 Periodos que más miran los participantes
-- **Corto plazo:** 8, 9, 10, 20 EMA. **Swing:** 21 EMA, 50 SMA. **Tendencia:** 100, 150, 200 SMA. **Largo:** 200 semanal (≈ 40 semanas), 10 meses (Faber), 50 semanal.
+- **Corto plazo:** 8, 9, 10, 20 EMA. **Swing:** 21 EMA, 50 SMA. **Tendencia:** 100, 150, 200 SMA. **Largo:** 200 **días** ≈ 40 semanas ≈ 10 meses (Faber): son aproximaciones de la misma ventana de unos 9–10 meses y no dan valores idénticos. La **200 semanas** es otra cosa: unas 1.000 sesiones (~4 años), filtro plurianual. También 50 semanal.
 - **Cruces:** *Golden cross* (50 sobre 200) y *death cross* (50 bajo 200): lentos, confirman más que anticipan; tras ellos los resultados históricos varían mucho entre activos y épocas.
 - **Cinta de Minervini (trend template):** precio > 150 y 200; 150 > 200; 200 en alza ≥ 1 mes; 50 > 150 > 200; precio > 50; precio ≥ 30 % sobre mínimo de 52 semanas y a ≤ 25 % del máximo.
 
@@ -205,15 +206,15 @@ Marca cada 1/5/10/50/100 según precio del activo (ej.: BTC cada 5 000/10 000; a
 - **Uso:** precio > AVWAP anclado en mínimo = compradores en beneficio; pérdida con volumen = pierden control.
 
 ### 4.4 Volume Profile (VPVR, Session, Fixed Range)
-Histograma horizontal: *volumen negociado a cada precio*.
+Histograma horizontal: *volumen negociado a cada precio*. **Requisito de datos:** operaciones precio-volumen o barras intradía finas; documenta fuente, granularidad, periodo, binning y método de Value Area. Con OHLCV diario solo se obtiene un **perfil aproximado por precio típico** ([03 §2.5](03-quant-formulas-herramientas.md#25-perfil-aproximado-por-precio-típico-no-es-volume-profile)), que **no** produce POC/VAH/VAL válidos.
 | Marca | Qué es | Qué aporta |
 |---|---|---|
-| **POC (Point of Control)** | Precio con más volumen | Imán/valor justo; soporte o resistencia |
+| **POC (Point of Control)** | Precio con más volumen | Referencia de "valor"; zona de posible reacción (heurística, sin probabilidad demostrada) |
 | **Value Area (70 %)** | Rango que contiene el 70 % del volumen | "Valor aceptado" |
-| **VAH / VAL** | Techo y suelo del Value Area | Reglas: abre dentro y rompe VAH → objetivo VAL (regla del 80 %); aceptación fuera = tendencia |
+| **VAH / VAL** | Techo y suelo del Value Area | **Ruptura y aceptación** por encima de VAH (cierres/tiempo fuera del área) = continuación: la referencia siguiente está **arriba**, no en VAL. **Fallo de la ruptura**: si el precio vuelve a entrar en el área y es **aceptado dentro** (p. ej. dos periodos de 30 min de Market Profile, o el cierre de la sesión dentro), la heurística llamada "regla del 80 %" apunta al **extremo opuesto** (VAL tras fallo arriba, VAH tras fallo abajo). Es una regla de tradición de Market Profile para futuros intradía; aquí **no hay muestra** que respalde el 80 %, y no se usa como probabilidad |
 | **HVN (High Volume Node)** | Picos del perfil | Aceptación → frena, soporte/resistencia |
 | **LVN (Low Volume Node)** | Valles | Rechazo → precio lo atraviesa rápido; buenos stops/objetivos |
-| **Naked POC** | POC de una sesión previa no revisitado | Imán |
+| **Naked POC** | POC de una sesión previa no revisitado | Referencia de posible revisita (heurística) |
 | **Perfil en D / P / b / forma de "doble distribución"** | Formas de perfil (equilibrado, cola compradora, vendedora) | Día de tendencia vs equilibrio |
 | **Single prints / poor highs-lows** | Excesos sin negociación | Rechazo; los máximos "pobres" suelen revisitarse |
 
@@ -271,14 +272,14 @@ Niveles estándar: **0 – 0,236 – 0,382 – 0,5 – 0,618 – 0,705 (OTE) –
 **Ratios armónicos** (referencia): *Gartley*: B 0,618 XA, D 0,786 XA; *Bat*: B 0,382–0,5, D 0,886; *Butterfly*: D 1,27 XA; *Crab*: D 1,618 XA; *Cypher*: C 1,13–1,414 XA, D 0,786 XC.
 
 ### 5.5 Cuántos, dónde y con qué frecuencia
-1. **Macro (obligatorio, 1 por activo):** retroceso/extensión desde el mínimo del ciclo mayor al máximo histórico (mensual o semanal, **escala log**). Da los grandes niveles de corrección y objetivos.
+1. **Macro (obligatorio, 1 por activo):** retroceso/extensión desde el mínimo del ciclo mayor al máximo histórico (mensual o semanal, **escala log**: los niveles se calculan con logaritmos, no con la fórmula lineal; de 100 a 400 el 50 % es **200 en log** y 250 en lineal). Declara la escala de cada Fib y no mezcles ambas en una tabla. Da los grandes niveles de corrección y objetivos.
 2. **Swing mayor del marco superior (1–2):** el último gran impulso del semanal/diario.
 3. **Swing actual del marco de trabajo (1):** último impulso significativo del diario/4H, y **otro** del último pullback si se está en corrección.
 4. **Marco de entrada (1):** 1H o 15m para afinar entrada, solo si hay trade planificado.
 5. **Total:** nivel 1 = 0–1 Fib; nivel 2 = 2–3 Fib; nivel 3 = 4–6 Fib agrupados en **clusters**.
-6. **Cluster/confluencia:** busca zonas donde coinciden ≥2–3 niveles de distintos swings (±0,5 ATR). Puntúa: 1 punto por cada coincidencia con soporte/resistencia, MA, VWAP anclado, POC, número redondo.
+6. **Cluster/confluencia:** busca zonas donde coinciden ≥2–3 niveles de distintos swings (±0,5 ATR). Puntúa: 1 punto por cada coincidencia con soporte/resistencia, MA, VWAP anclado, POC (solo con perfil real), número redondo.
 7. **Cuándo redibujar:** cuando el swing de referencia se supera (nuevo máximo/mínimo significativo) o se invalida (cierre más allá del 100 %). **No** muevas el Fib para que "encaje": define la regla *antes* (p. ej. "máximo y mínimo por cierres semanales").
-8. **Frecuencia estadística:** los retrocesos de 0,382–0,618 son los más comunes en tendencias sanas; si el precio pasa 0,786 con cierre, trata la tendencia como dañada.
+8. **Regla de lectura (no estadística):** se suele leer un retroceso de 0,382–0,618 como pullback normal y un cierre más allá de 0,786 como tendencia dañada. No hay aquí muestra que demuestre que esos retrocesos sean "los más comunes"; para afirmarlo haría falta activo, periodo, regla causal de swings y validación fuera de muestra.
 
 ### 5.6 Lectura práctica
 - **Retroceso + volumen decreciente + soporte estructural + MA** = setup de mayor calidad.
@@ -289,11 +290,11 @@ Niveles estándar: **0 – 0,236 – 0,382 – 0,5 – 0,618 – 0,705 (OTE) –
 
 ## 6. Gann
 
-> Mucho de Gann es difícil de verificar; trata sus técnicas como *marcas geométricas* de apoyo. Pocas han sido testadas de forma robusta.
+> Mucho de Gann es difícil de verificar; trata sus técnicas como **geometría heurística sin poder predictivo demostrado**. **Ángulos:** un "45°" en pantalla no significa nada, porque cambia con el zoom, la altura del gráfico y la escala (lineal o log). Una pendiente 1×1 solo es reproducible si fijas **unidad de precio por unidad de tiempo** (p. ej. 1 $ por barra diaria, o 1 % por semana en log) y tipo de escala. Sin eso, no clasifiques una tendencia por su ángulo.
 
 | Marca | Cómo | Qué aporta |
 |---|---|---|
-| **Gann Fan** | Líneas desde un mínimo/máximo con pendientes 1×8, 1×4, 1×3, 1×2, **1×1**, 2×1, 3×1, 4×1, 8×1 | La 1×1 (45°) es la línea de tendencia "ideal": sobre ella = fuerte; ruptura = cambio de fase |
+| **Gann Fan** | Líneas desde un mínimo/máximo con pendientes 1×8, 1×4, 1×3, 1×2, **1×1**, 2×1, 3×1, 4×1, 8×1, definidas en **unidades declaradas** (precio por barra) | En la tradición de Gann, la 1×1 es la referencia "ideal" (estar sobre ella = fuerza). Solo tiene sentido con la unidad fijada; no es 45° de pantalla. Sin evidencia de poder predictivo |
 | **Ángulos Gann** | Rectas a esas pendientes | Soportes/resistencias dinámicos |
 | **Retrocesos Gann** | 12,5 %, 25 %, 33 %, 37,5 %, 50 %, 62,5 %, 66 %, 75 %, 87,5 % | Divisiones del rango en octavos y tercios; **50 %** es clave |
 | **Square of 9 / Square of 12 / Hexagon** | Tabla en espiral de números; el precio en raíz cuadrada ±180° y ±360° | Niveles de precio y fechas; muy controvertido |
@@ -307,7 +308,7 @@ Niveles estándar: **0 – 0,236 – 0,382 – 0,5 – 0,618 – 0,705 (OTE) –
 
 | Tipo | Construcción | Uso |
 |---|---|---|
-| **Andrews (original)** | Mediana desde el primer pivote al punto medio entre 2.º y 3.º; paralelas por 2.º y 3.º | La mediana atrae al precio ~80 % de las veces según la teoría original (sin evidencia robusta); ruptura de la línea superior/inferior = aceleración o debilidad |
+| **Andrews (original)** | Mediana desde el primer pivote al punto medio entre 2.º y 3.º; paralelas por 2.º y 3.º | La tradición dice que el precio tiende a volver a la mediana (sin muestra verificable: no se usa ningún porcentaje); ruptura de la línea superior/inferior = aceleración o debilidad |
 | **Schiff / Schiff modificada** | Inicio desplazado | Tendencias empinadas |
 | **Inside Pitchfork** | Variantes que pivotan | Canal más ajustado |
 | **Pitchfan** | Abanico de la horquilla | Soporte/resistencia adicionales |
@@ -421,7 +422,7 @@ Cuerpo = |cierre − apertura|; mechas = rechazo; cierre vs rango = quién ganó
 | **Three drives** | 3 impulsos con extensiones Fib | Agotamiento | Retroceso 0,618 del patrón |
 | **Doble fondo con spring** | W con barrido | Wyckoff | Rango |
 
-**Regla de medición:** objetivo = altura del patrón proyectada desde la ruptura. Valida con ratio riesgo/beneficio ≥ 2:1.
+**Regla de medición:** objetivo = altura del patrón proyectada desde la ruptura. Es una proyección heurística; valida el plan con R:R ≥ 2 según [04 §0](04-escenarios.md).
 
 ---
 
@@ -554,7 +555,7 @@ Máximo **3** (uno de tendencia, uno de momentum, uno de volumen/volatilidad). E
 - **Eventos macro:** FOMC, CPI, NFP, BCE, PIB; verticales con etiqueta.
 - **Insiders y 13F:** compras/ventas relevantes.
 - **Short interest, days-to-cover.**
-- **Opciones:** *max pain*, OI por strike, **gamma walls**, vencimientos (opex). Niveles de strikes con mayor OI funcionan como imanes.
+- **Opciones:** *max pain*, OI por strike, vencimientos (opex) con producto, mercado, fecha y hora. El OI por strike es participación observable: **no** revela quién está largo o corto, así que no permite deducir la gamma de los *market makers* ni convierte un strike en "imán". Las **gamma walls/GEX** solo se marcan con datos de posicionamiento y supuestos declarados; si no los hay, "no disponible".
 - **Valor intrínseco:** línea de DCF o múltiplos (PER objetivo) como referencia.
 - **Rango de 52 semanas, ATH.**
 - **Targets de analistas** (informativo; poco predictivo).
@@ -568,7 +569,7 @@ Metodología **top-down**: el marco mayor define el sesgo; el medio, la zona; el
 | Marco | Qué marcar | Cuántas marcas aprox. |
 |---|---|---|
 | **Mensual** | ATH/ATL, ciclos, Fib macro (log), suelos/techos históricos, MA 10/20, tendencia mayor | 4–8 |
-| **Semanal** | Estructura, S/R mayores, 10/40 SMA, 200 SMA, canal, VPVR de rango, Fib del swing mayor, patrones de base | 8–12 |
+| **Semanal** | Estructura, S/R mayores, 10/40 SMA (40 semanas ≈ 200 días), 200 SMA **semanal** (≈ 4 años, filtro plurianual), canal, VPVR de rango (solo con datos reales), Fib del swing mayor, patrones de base | 8–12 |
 | **Diario** | Estructura, S/R, 10/21 EMA, 50/200 SMA, AVWAPs, Fib del swing actual, VPVR, patrones, gaps, earnings, RS | 12–20 |
 | **4H** | Swings intermedios, FVG/OB si usas SMC, Fib de pullback | 6–12 |
 | **1H** | Estructura de entrada, VWAP, niveles diarios, trendline | 6–10 |
@@ -576,7 +577,7 @@ Metodología **top-down**: el marco mayor define el sesgo; el medio, la zona; el
 | **1m** | Solo ejecución (scalping); evita para análisis | 2–4 |
 
 **Reglas multi-marco:**
-1. Misma dirección en 3 marcos consecutivos = **alineación** (mayor probabilidad).
+1. Misma dirección en 3 marcos consecutivos = **alineación**. Es una regla de filtrado del proyecto; no hay aquí muestra que cuantifique una "mayor probabilidad".
 2. Entrada en el marco menor **a favor** del mayor; en contra del mayor = *contratrend*, reducir tamaño.
 3. Un nivel que aparece en 2+ marcos = **confluencia**; márcalo más grueso.
 4. Etiqueta cada marca con su marco (`W`, `D`, `4H`).
@@ -594,22 +595,23 @@ Orden recomendado (de lo general a lo particular). Cada paso indica el nivel de 
 5. **Suelos:** históricos → antiguos → nuevos → HL/LL → dobles/triples. (N1: últimos 2–3; N2: 4–6; N3: todos los relevantes).
 6. **Techos:** igual.
 7. **Medias móviles** (N1: 50/200; N2: +21 EMA y 10/40 semanal; N3: cinta y variantes).
-8. **Volumen** (N1: barras + MA; N2: + OBV/CMF; N3: + VPVR, AVWAP, POC/VAH/VAL, RVOL).
+8. **Volumen** (N1: barras + MA; N2: + OBV/CMF; N3: + AVWAP, RVOL y VPVR/POC/VAH/VAL **solo con datos precio-volumen reales**; si no, "no disponible").
 9. **Fibonacci** (N1: 0 o 1; N2: 2–3; N3: 4–6 con clusters).
 10. **Patrones y velas** (N2: patrones principales y velas de las zonas clave; N3: todos).
 11. **Indicadores** (N1: RSI; N2: RSI + MACD o ADX; N3: 3 con divergencias).
 12. **Marcos menores de entrada** (N3).
 13. **Eventos y fundamentales** (N2: próximos earnings/eventos; N3: todo).
-14. **Escenarios y plan** (siempre): alcista/neutro/bajista con niveles de activación, invalidación y objetivos, ratio R:R.
+14. **Escenarios y plan** (siempre, con la regla de precedencia de [05](05-niveles-analisis.md)): **N1** = una línea de escenario alternativo + invalidación (sin R:R preciso si no hay plan); **N2** = escenario principal y alternativo con niveles; **N3** = tres escenarios desarrollados. Cuando haya varios escenarios: mismo horizonte, evento de resolución (p. ej. primer cierre semanal más allá de X antes de una fecha) y condiciones mutuamente excluyentes; sin porcentajes salvo calibración. Si hay plan, R:R según [04 §0](04-escenarios.md).
 15. **Limpieza:** elimina marcas que no respondan a una pregunta. Reglas de legibilidad: ≤ 25–30 elementos visibles por marco.
 
-**Checklist de confluencia (puntúa 0–10):** nivel estructural (+2), Fib (+1), MA/AVWAP (+1), POC/HVN (+1), volumen (+1), vela de confirmación (+1), marco superior alineado (+1), divergencia (+1), ratio R:R ≥ 2 (+1). ≥ 7 = setup de calidad; ≤ 4 = ignorar.
+**Checklist de confluencia (0–10, checklist editorial sin calibración):** nivel estructural (+2), Fib (+1), MA/AVWAP (+1), POC/HVN real (+1), volumen (+1), vela de confirmación (+1), marco superior alineado (+1), divergencia (+1), ratio R:R ≥ 2 (+1). Sirve para no olvidar capas; **no** es una probabilidad ni una ventaja demostrada (suma señales correlacionadas y premia el R:R sin tasa de acierto). Umbral orientativo del proyecto: ≥ 7 para estudiar el setup; ≤ 4, descartarlo.
 
 ---
 
 ## 19. Qué marca cada uno de los 10 inversores
 
-> Basado en su método publicado/atribuido (ver bio en [02](02-inversores.md)). Cuando la fuente es indirecta, se señala. Útil para saber *qué capas activar* cuando quieras ver el gráfico "con los ojos de" cada uno.
+> Basado en su método publicado/atribuido (ver bio en [02](02-inversores.md)). Útil para saber *qué capas activar* cuando quieras ver el gráfico "con los ojos de" cada uno.
+> **Trazabilidad (auditoría 15-dic-2026, hallazgo 32):** ninguna cifra de esta sección tiene todavía ficha de evidencia con fuente primaria y página. Por eso **todo parámetro numérico** (porcentajes de stop, descuentos, ratios, tamaños) se lee como **heurística de este proyecto inspirada en el estilo de esa persona**, no como su política auténtica, y queda **pendiente por evidencia**. No hay citas literales: todo es paráfrasis.
 
 ### 19.1 Jesse Livermore — Puntos pivotales y línea de menor resistencia
 - **Puntos pivotales** (swing highs/lows en zonas de congestión): marca el **precio exacto de ruptura** y exige confirmación con volumen.
@@ -618,7 +620,7 @@ Orden recomendado (de lo general a lo particular). Cada paso indica el nivel de 
 - **Máximos de 52 semanas / ATH:** compra en rupturas de máximos, no en mínimos.
 - **Zonas de congestión (bases):** rectángulos en los que "se acumula" la causa.
 - **Volumen de ruptura** y **cinta (tape)**: velocidad de las operaciones; en gráficos modernos = volumen relativo y velas de impulso.
-- **Stop mental** a ≈10 % o debajo del pivote; **objetivo:** continuar mientras dure la tendencia.
+- **Stop mental** debajo del pivote (el "≈10 %" de versiones anteriores se retira por falta de fuente); **objetivo:** continuar mientras dure la tendencia.
 - **Qué dibujar:** pivotes, bases, línea de tendencia principal, niveles de pirámide (1.ª entrada, 2.ª, 3.ª).
 
 ### 19.2 Richard Wyckoff — Fases y esfuerzo/resultado
@@ -637,7 +639,7 @@ Orden recomendado (de lo general a lo particular). Cada paso indica el nivel de 
 
 ### 19.4 Warren Buffett — Fundamental; el gráfico como contexto
 - Casi **no usa gráfico técnico** para decidir. Marcas útiles al "estilo Buffett":
-  - **Valor intrínseco** (línea de valor estimado) y **margen de seguridad** (descuento ≥ 25–30 %).
+  - **Valor intrínseco** (línea de valor estimado) y **margen de seguridad** (heurística del proyecto: descuento ≥ 25–30 %; la cifra no es de Buffett).
   - **Mínimos de 52 semanas / caídas > 30 %** como oportunidades de revisar el negocio.
   - **Eventos:** earnings, recompra, dividendos, insiders.
   - **Largo plazo (mensual/semanal):** MA 200 semanal y tendencia de largo plazo para evitar comprar en sobrevaloración extrema.
@@ -652,9 +654,9 @@ Orden recomendado (de lo general a lo particular). Cada paso indica el nivel de 
 - **Qué dibujar:** gráfico de precio + sobrevaloración (o infravaloración) vs fundamental + línea de ruptura de régimen + calendario de bancos centrales.
 
 ### 19.6 Paul Tudor Jones — 200 DMA y Elliott
-- **Media móvil de 200 días** como línea divisoria (*"mi filtro de todo: nunca estar largo bajo la 200 DMA"*, con matices).
+- **Media móvil de 200 días** como línea divisoria (paráfrasis de su enfoque público: precaución con largos bajo la 200 días; no es una cita literal).
 - **Ondas de Elliott**, **Fibonacci** y **Kondratiev/ciclos largos**.
-- **Reglas de riesgo:** ratio 5:1, stop por pérdida de la estructura.
+- **Reglas de riesgo:** buscar R:R muy asimétricos (el "5:1" se le atribuye habitualmente; pendiente por evidencia), stop por pérdida de la estructura.
 - **Qué dibujar:** 200 DMA, Elliott, Fib, soporte/resistencia mayor, calendario macro.
 
 ### 19.7 Stanley Druckenmiller — Liquidez y concentración
@@ -667,13 +669,13 @@ Orden recomendado (de lo general a lo particular). Cada paso indica el nivel de 
 - **Bases:** taza con asa, base plana, doble fondo, *high tight flag* (§11).
 - **Pivotes de compra** y **volumen de ruptura +40–50 %**.
 - **RS Line**, **RS rank**, **RS Rating**, **A/D rating**.
-- **MAs:** 10 semanas (50 días) y 200 días; reglas de venta: -7/-8 % o cierre bajo la 50 con volumen; **venta en clímax** (alza vertical + volumen récord).
+- **MAs:** 10 semanas (50 días) y 200 días; reglas de venta: −7/−8 % (regla difundida de CAN SLIM; página pendiente por evidencia) o cierre bajo la 50 con volumen; **venta en clímax** (alza vertical + volumen récord).
 - **Qué dibujar:** base + pivote + stop −7 % + RS Line + MAs + volumen + *distribution days* del índice.
 
 ### 19.9 Mark Minervini — Trend Template, SEPA y VCP
 - **Trend Template** (8 criterios, §3.2) con MAs 50/150/200.
 - **VCP:** marca cada contracción (T1, T2, T3…) con % profundidad y volumen decreciente; **pivote** de ruptura.
-- **Stop a 5–8 %** (o debajo de la última contracción), **ratio ≥ 3:1**.
+- **Stop a 5–8 %** (o debajo de la última contracción), **ratio ≥ 3:1** (parámetros atribuidos habitualmente; pendiente por evidencia).
 - **RS** alto y **base de ganancias** (EPS en aceleración) como capa fundamental.
 - **Qué dibujar:** MAs, contracciones, pivote, stop, objetivo (R-múltiplos), RS.
 
@@ -690,7 +692,7 @@ Orden recomendado (de lo general a lo particular). Cada paso indica el nivel de 
 1. Dibujar muchos niveles sin marcos: confusión.
 2. Soportes "justos" sin zona: stops en el nivel.
 3. Fibonacci reajustado a posteriori.
-4. Medir "doble suelo" antes de la confirmación del cuello.
+4. Medir "doble suelo" antes de la confirmación del cuello, o usar mínimos que aún no están confirmados como swing (mirar barras futuras).
 5. Ignorar la escala log.
 6. Buscar el nivel exacto en vez de zona.
 7. Mezclar marcos sin jerarquía.

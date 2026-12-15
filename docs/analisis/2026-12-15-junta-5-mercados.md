@@ -1,201 +1,269 @@
-# Junta Directiva · Selección y análisis de 5 mercados base (nivel 3, temporalidades largas)
+# Análisis de cinco mercados con elementos de nivel 3 · Junta directiva (simulación)
 
-**Fecha de análisis:** 15-dic-2026 · **Datos hasta:** 14-dic-2026 (SPY, TLT, GLD) y 15-dic-2026 intradía (DXY, BTC) · **Marcos:** mensual, semanal, diario.
-**Fuentes de datos:** Yahoo Finance vía `yfinance` (precios **ajustados por dividendos**: en SPY, TLT y XLE los niveles pasados difieren algo de los cotizados) · Basis MCP (BTC en Binance: velas, funding, OI, calendario) · contexto macro de prensa (ver fuentes al final; **no verificado**).
-**Material educativo, no es asesoramiento financiero. Operar conlleva riesgo de pérdida de capital; consulta con un asesor independiente.** Es una simulación de estilos ([06](../06-junta-directiva.md)), no son los individuos reales.
+**Fecha de redacción:** 15-dic-2026 · **Corte de datos:** cierre diario del **14-dic-2026** (última semana cerrada: 11-dic-2026; último mes cerrado: nov-2026) · **Marcos:** mensual, semanal, diario.
+**Versión:** corregida tras la [auditoría del 15-dic-2026](../auditoria/2026-12-15-cierre.md). La versión anterior (commit `8e9a3ac`) contenía errores demostrados en R:R, niveles, swings y `vs ATH`; sus cifras **no deben reutilizarse**. Ver §7 (conclusiones retiradas).
+
+**Material educativo, no es asesoramiento financiero. Operar conlleva riesgo de pérdida de capital; consulta con un asesor independiente.** La junta es una **simulación de estilos** ([06](../06-junta-directiva.md)), no los individuos reales; Buffett falleció el 1-dic-2026 y su voz aquí es una simulación histórica.
 
 ---
 
-## 0. Qué falta y cómo afecta
+## 0. Alcance real y datos
 
-No me dijiste capital, horizonte ni si usas apalancamiento. Por eso **no hay tamaños en euros**: solo riesgo en % y fórmula. Los niveles y los R:R sí son concretos. Si cambias horizonte o apalancamiento, el plan cambia.
+**Por qué no es un "nivel 3" completo.** El nivel 3 de [05](../05-niveles-analisis.md) exige capas que este informe **no** tiene. No las invento:
+
+| Capa obligatoria de nivel 3 | Estado en este informe |
+|---|---|
+| Marcos 4H y 1H | **No verificado** (solo hay datos diarios congelados). |
+| Tabla maestra de niveles con antigüedad, toques y confluencias | **Parcial**: niveles con fecha y origen; sin conteo de toques. |
+| 4–6 Fibonacci, AVWAP desde eventos | **Parcial**: un Fib macro en log por mercado; sin AVWAP. |
+| Volume Profile real | **No disponible**: solo hay OHLCV diario; los POC/VAH/VAL de la versión anterior se retiran ([03 §3.4](../03-quant-formulas-herramientas.md)). |
+| Conteos alternativos Elliott / Wyckoff | **No hechos**; las menciones de Wyckoff de §4 son lectura cualitativa. |
+| ADX/DMI, RSI y MACD mensuales | **Retirados** de la versión anterior: no estaban en el script reproducible. Se conserva RSI(14) semanal. |
+| Gamma/posicionamiento de opciones | **No disponible**. |
+
+**Datos (reproducibles):**
+- Copia congelada: [`data/snapshots/2026-12-14/`](../../data/snapshots/2026-12-14/METADATA.json) — Yahoo Finance vía `yfinance` 1.8.0, `interval=1d`, `start=1900-01-01`, `end=2026-12-15` (exclusivo), descargado en UTC según `METADATA.json`. Cada ticker en dos series: **cotizado** (`auto_adjust=False`: niveles, stops, entradas) y **ajustado** (`auto_adjust=True`: rendimientos, correlaciones, volatilidad).
+- Script: `python tools/analisis_2026_12_14.py` → [`datos/2026-12-14/`](datos/2026-12-14/) (`regimen_18_activos.csv`, `correlaciones_3a.csv`, `planes_rr.csv`, `resumen.json` con niveles, swings y la validación OHLCV de cada serie).
+- Swings: fractales **causales** (`tools/bct.py:swings_confirmados`): un extremo semanal de orden 13 solo cuenta como confirmado cuando han cerrado 13 semanas posteriores; mensual de orden 6, seis meses. Lo que no cumple eso se llama **mínimo/máximo provisional**.
+- Semanas = viernes (`W-FRI`), meses naturales; la barra en curso se excluye.
+- **No reproducible (fuera de la copia):** derivados de BTC en Basis (§3.5), contexto macro (§1.2).
+
+No sé tu capital, horizonte ni apalancamiento: los tamaños son ejemplos con fórmula.
 
 ---
 
 ## 1. Datos y supuestos
 
-### 1.1 Régimen general (dato duro, yfinance)
-Casi todo el universo de 18 candidatos está **bajo su media de 200 días y su media de 10 meses**. Excepciones: **dólar (DXY)** muy por encima y **bonos largos (TLT)** pegados a la 200d.
+### 1.1 Régimen (serie cotizada para niveles; ajustada para rendimientos)
 
-| Activo | Último | vs 200d | vs ATH | 3 meses | 12 meses |
-|---|---|---|---|---|---|
-| S&P 500 (SPY) | 697,43 | −4,9 % | −10,5 % | −7,7 % | +2,3 % |
-| Nasdaq 100 (QQQ) | 631,80 | −7,8 % | −16,8 % | −10,2 % | +1,5 % |
-| Oro (GLD) | 335,36 | −15,4 % | −32,4 % | −14,9 % | −14,7 % |
-| Bonos 20a+ (TLT) | 82,34 | +0,5 % | −41,1 % | +3,3 % | −2,2 % |
-| Dólar (DXY) | 106,04 | +5,4 % | −35,6 % | +5,7 % | +7,8 % |
-| Bitcoin | ~45.700 | −34,1 % | −63,3 % | −45,0 % | −36,4 % |
-| Petróleo WTI (CL=F) | 76,98 | −14,1 % | −47,0 % | −24,9 % | +34,0 % |
-| Cobre | 5,28 | −14,7 % | −22,4 % | −17,9 % | 0,0 % |
-| Plata | 37,75 | −35,4 % | −64,3 % | −34,4 % | −34,5 % |
+`vs máx. cierre` compara el último cierre con el máximo **de cierre**; `vs máx. intradía` con el máximo **intradía (High)**. Las dos bases dan cifras distintas; la versión anterior las mezclaba.
 
-### 1.2 Contexto macro (prensa, sin verificar)
-La prensa de la semana del 10–11 dic apunta a: subida de tipos de la Fed de 25 pb con previsiones duras, IPC más alto de lo esperado, probabilidad alta de otra subida en enero, dudas de financiación de IA y dólar en máximos desde abril de 2025. **Cuadra con los datos**: SPY cayó 2,9 % el 10-dic (724,75 → 703,50) y DXY está en su máximo de 52 semanas. Los detalles (probabilidad de subida en enero, caídas exactas del oro y de Bitcoin) varían entre fuentes: tómalos como orientativos.
+| Activo | Último (14-dic) | Máx. cierre | vs máx. cierre | Máx. intradía | vs máx. intradía | vs SMA200 (cotizado) | 63 sesiones (ajust.) | 252 sesiones (ajust.) |
+|---|---|---|---|---|---|---|---|---|
+| S&P 500 (SPY) | 697,43 | 779,09 | −10,48 % | 781,62 | −10,77 % | −5,16 % | −7,69 % | +2,29 % |
+| Nasdaq 100 (QQQ) | 631,80 | — | −16,83 % | — | −17,18 % | −7,93 % | −10,23 % | +1,47 % |
+| Oro (GLD) | 335,36 | 495,90 | −32,37 % | 509,70 | −34,20 % | −15,36 % | −14,92 % | −14,72 % |
+| Bonos 20a+ (TLT) | 82,34 | 171,57 | −52,01 % | 179,70 | −54,18 % | **−1,40 %** | +3,27 % | −2,20 % |
+| Dólar (DXY, índice) | 105,92 | 164,72 (1985) | −35,70 % | 164,72 | −35,70 % | +5,33 % | +6,29 % | +7,70 % |
+| Bitcoin (BTC-USD) | 45.696,64 | 124.752,53 | −63,37 % | 126.198,07 | −63,79 % | −34,31 % | −44,11 % | −33,64 % |
+| Petróleo WTI (CL=F, continuo) | 77,52 | — | −46,64 % | — | −47,36 % | −13,49 % | −26,75 % | +34,58 % |
+| Cobre (HG=F, continuo) | 5,24 | — | −23,05 % | — | −23,35 % | −15,51 % | −17,80 % | −3,54 % |
+| Plata (SLV) | 37,75 | — | −64,25 % | — | −65,63 % | −35,39 % | −34,38 % | −34,48 % |
 
-### 1.3 Calendario ([Basis](https://www.basischarts.com/terminal?symbol=BTCUSDT&exchange=binance&market=futures&tf=1d&src=mcp&via=market_derivatives), fechas oficiales)
-Vencimiento trimestral de opciones **25-dic** · Nóminas EEUU **8-ene-2027** · IPC EEUU **13-ene** · FOMC **27-ene** (tentativa).
+Los 18 activos, con fecha del máximo y volatilidad anual (√252 en bolsa EEUU, √365 en cripto), están en `regimen_18_activos.csv`. En "252 sesiones" de BTC se usan 252 **barras diarias** (unos 8,3 meses naturales, porque cotiza 7 días); la volatilidad de BTC sí se anualiza con 365.
+
+**Lectura:** 17 de 18 están bajo su SMA200 diaria cotizada; la excepción es el dólar. **Corrección:** la versión anterior decía que TLT estaba "por encima/pegado a la 200d" (+0,5 %): eso era la serie ajustada; en cotización TLT está un **1,4 % por debajo** (SMA200 = 83,51).
+
+### 1.2 Contexto macro (observación ≠ consenso ≠ causa)
+
+| Observación | Fuente | Consenso previo | Interpretación (hipótesis, no demostrada) |
+|---|---|---|---|
+| La Fed subió el rango objetivo 25 pb hasta 4,00–4,25 % el 9-dic-2026 (votación 12-0). | [Comunicado de la Reserva Federal](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm) (verificado) | No consta fuente trazable de consenso | Endurecimiento monetario, compatible con dólar fuerte. |
+| IPC general de noviembre: −0,1 % mensual, según cita de la auditoría. | [BLS](https://www.bls.gov/news.release/cpi.htm) — **pendiente por evidencia**: la página devolvió 403 a mi descarga | No consta | La versión anterior decía "IPC más alto de lo esperado": **retirado** (sin consenso trazable y posiblemente contradictorio). |
+| SPY bajó de 724,75 a 703,50 al cierre del 10-dic (−2,93 %), cotizado. | Copia congelada | — | Que la caída sea **por** la Fed, la IA o la financiación es hipótesis de prensa, no probada. |
+| TLT +3,27 % en 63 sesiones (ajustado) con la Fed subiendo. | Copia congelada | — | "El mercado compra refugio" es **una posibilidad**, no un hecho: no hay estudio de flujos. |
+
+Prensa consultada (sin verificar, solo contexto): ver pie del documento.
+
+### 1.3 Calendario (eventos con fuente)
+
+| Evento | Fecha | Fuente |
+|---|---|---|
+| Empleo EEUU (nóminas) | 8-ene-2027 | [BLS, calendario ene-2027](https://www.bls.gov/schedule/2027/01_sched_list.htm) |
+| IPC EEUU | 13-ene-2027 | ídem |
+| FOMC | 26–27-ene-2027 | [Reserva Federal](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm) |
+
+**Retirado:** "vencimiento trimestral de opciones 25-dic". No identificaba producto ni mercado; el 25-dic es festivo en las bolsas de EEUU, y un vencimiento de opciones cripto no se traslada a SPY/TLT/DXY. Ningún plan de este informe depende de vencimientos de opciones.
 
 ---
 
 ## 2. Cómo se eligieron los 5 mercados
 
-**Universo:** 18 (S&P, Nasdaq, Russell, desarrollados ex-EEUU, emergentes, España, oro, plata, petróleo, cobre, bonos largos, dólar, EURUSD, Bitcoin, Ethereum, energía, tecnología, utilities).
-**Criterios** (pesos de la junta): régimen en temporalidad larga (25 %), liquidez y operabilidad (20 %), diversificación frente a los demás (25 %), calidad de niveles y R:R disponible (20 %), relevancia macro hoy (10 %).
+**Universo:** 18 tickers (lista exacta en `METADATA.json`). **La selección es discrecional.** La versión anterior publicaba pesos (25/20/25/20/10 %) pero nunca calculó notas por candidato: los pesos se retiran porque daban apariencia de ranking calculado.
 
-**Correlación a 3 años (diaria):** SPY–QQQ 0,95 (duplicado, fuera) · SPY–GLD 0,23 · SPY–TLT 0,12 · SPY–BTC 0,42 · GLD–TLT 0,08 · GLD–BTC 0,22 · TLT–BTC 0,00 · DXY–GLD −0,39 · DXY–SPY −0,01. Los cinco elegidos tienen correlación media baja.
+**Criterios cualitativos usados:** régimen de largo plazo, liquidez, diversificación frente al resto, claridad de niveles y relevancia macro.
 
-**Seleccionados:**
-1. **S&P 500 (SPY)** — el beta de acciones; todo se mide contra él.
-2. **Dólar (DXY)** — el único con tendencia fuerte y alcista; condiciona oro, cripto y emergentes.
-3. **Bonos largos (TLT)** — tipos; baja correlación y compresión de volatilidad.
-4. **Oro (GLD)** — activo monetario en corrección profunda sobre un soporte estructural.
-5. **Bitcoin** — liquidez y apetito de riesgo; datos reales de derivados vía Basis.
+**Correlaciones** (Pearson de rendimientos diarios simples de la serie **ajustada**, 3 años hasta el 14-dic-2026, alineadas a los días de bolsa de EEUU de SPY; BTC/ETH/divisas toman el último cierre disponible ese día; matriz 18×18 completa en `correlaciones_3a.csv`):
 
-**Descartados y por qué:** Nasdaq (duplica S&P), plata (volatilidad del 64 %), petróleo (cayó 25 % en 3 meses tras un pico de 119 en marzo; contrato continuo con saltos de rollover; muy dependiente de eventos geopolíticos; **reserva n.º 6**), cobre (cíclico, duplica riesgo de ciclo), Ethereum (corr. 0,84 con BTC), energía (duplica petróleo).
+| | SPY | DXY | TLT | GLD | BTC |
+|---|---|---|---|---|---|
+| SPY | 1 | −0,03 | 0,09 | 0,23 | 0,40 |
+| DXY | −0,03 | 1 | −0,30 | −0,39 | −0,07 |
+| TLT | 0,09 | −0,30 | 1 | 0,12 | −0,04 |
+| GLD | 0,23 | −0,39 | 0,12 | 1 | 0,18 |
+| BTC | 0,40 | −0,07 | −0,04 | 0,18 | 1 |
+
+Correlación media fuera de la diagonal: **0,02**. Descartes por duplicidad: QQQ (0,95 con SPY), ETH (0,83 con BTC), SLV (0,80 con GLD), XLE (0,57 con CL=F). Petróleo: contrato continuo con saltos de *rollover*; queda como reserva.
+
+**Seleccionados:** SPY · DXY (como **señal**; vehículo operable: UUP) · TLT · GLD · BTC-USD.
 
 ---
 
 ## 3. Análisis por mercado
 
-> Zonas, no líneas. Todas las cifras proceden de las series descargadas (swings con fractales: mensual n=6, semanal n=13). Probabilidades: **subjetivas, sin respaldo estadístico**.
+> Zonas, no líneas. Cifras en **precio cotizado** salvo indicación. Medias diarias: SMA50/100/200 y EMA21 del cierre cotizado al 14-dic. Escenarios **sin porcentajes**: no hay datos para calibrarlos. Cada terna se resuelve por el **primer** evento que ocurra con **cierre semanal** (viernes) hasta el **29-ene-2027**; si ninguno ocurre, gana C. Así son mutuamente excluyentes.
 
 ### 3.1 S&P 500 (SPY)
 
 | | |
 |---|---|
-| **Estructura mensual** | Tendencia secular alcista intacta: mínimos crecientes 473,9 (abr-25) → 626,1 (mar-26) → 686,8 (nov-26). Máximo histórico **781,62 (6-oct-26)**. Mensual RSI 57, MACD mensual negativo. |
-| **Estructura semanal** | Corrección desde el máximo: −10,5 %. RSI semanal 40, ADX 22 con −DI (34) ≫ +DI (12): vendedores en control. |
-| **Soportes (suelos)** | **686,75** (suelo nuevo, 20-nov-26) · **674** (POC de 2 años) · **626,1** (suelo del 30-mar-26, el que separa corrección de cambio de tendencia) · 583,95 / 473,9 (suelos antiguos 2025) · 330,5 (2022). |
-| **Resistencias (techos)** | 711–725 (máximos de la última semana, EMA21 725,2) · **731–735: clúster** (SMA200 733,3 + SMA40 semanal 734,3 + SMA10 mensual 731,9 + Fib 0,5 del rebote 734,2) · 745–747 (Fib 0,618 + SMA50) · 781,6 (ATH). |
-| **Volume Profile (2 años)** | POC 674,2 · VAL 611,6 · VAH 771,0. El precio está por encima del POC: sin aceptación de precios bajos aún. |
-| **Fibonacci** | Macro (log, mín. 2016 → ATH): 0,236 = 551 · 0,382 = 444. Corrección actual: rebote 0,382 = 723 · 0,5 = 734 · 0,618 = 745. |
-| **Volatilidad** | ATR diario 13,05 (1,9 %); ATR semanal 23,3. |
-| **Setups con R:R ≥ 2** | **Largo:** ninguno (entrada 735, stop 686, objetivo 781,6 = **0,95 R**). **Corto táctico:** entrada en cierre semanal < 686,75 (~684), stop 712, objetivos 626,1 (**2,07 R**) y 584 (3,6 R); riesgo 4,1 % por unidad. |
-| **Escenarios (subjetivos)** | Rango 686–735: 40 % · Pérdida de 686 → 626: 40 % · Cierre semanal > 735: 20 %. |
-| **Invalida el sesgo bajista** | Cierre semanal > 735 con volumen. **Invalida el alcista secular** | Cierre mensual < 626. |
+| **Estructura (swings confirmados)** | Mínimos semanales confirmados (orden 13): 481,80 (sem. 11-abr-2025, conf. 11-jul-2025) → **629,28** (sem. 3-abr-2026; conf. 3-jul-2026). Máximo intradía histórico **781,62 (6-oct-2026)**, aún **provisional** como swing semanal. Mínimo de la semana del 20-nov-2026, **686,75**: **provisional** (no puede confirmarse hasta 13 semanas después). La versión anterior lo llamaba "suelo"; era un error. |
+| **Medias (cotizado)** | EMA21 725,25 · SMA200 735,39 · SMA40 semanal 735,21 · SMA50 747,48 · SMA100 755,59. Precio bajo todas. RSI(14) semanal 41,4. |
+| **Soportes** | 686,75 (provisional) · 683,6 (Fib log 0,618) · **629,28** (confirmado; su pérdida en cierre semanal cambiaría la estructura de mínimos crecientes) · 510,27 / 481,80 (confirmados 2024–25). |
+| **Resistencias** | 719,5 (Fib log 0,382) · 725 (EMA21) · **735 (SMA200 diaria ≈ SMA40 semanal)** · 742,6 (Fib log 0,236) · 747–756 (SMA50/100) · 781,62. |
+| **Fibonacci** | Escala **log**, del mínimo confirmado 629,28 (mar-2026, mensual orden 6) al máximo 781,62: 0,236 = 742,6 · 0,382 = 719,5 · 0,5 = 701,3 · 0,618 = 683,6 · 0,786 = 659,2. La versión anterior mezclaba un "macro log" calculado con fórmula lineal: retirado. |
+| **Volatilidad** | ATR(14) diario 13,06 (1,9 %) · semanal 24,01. |
+| **Planes (regla §5)** | **Largo** 735,39–745, stop 685, objetivo 781,62: R = 0,61 (peor entrada) a 0,92 → **sin setup**. **Corto** tras cierre semanal < 686,75, entrada 675–686,75, stop 712, objetivo 629,28: R = 1,24 (peor, 675) a 2,28 (686,75) → **sin setup** con la regla de la peor entrada; solo superaría 2 R con ejecución ≥ ~684,4, algo que no se puede garantizar tras un cierre. |
+| **Escenarios (hasta 29-ene-2027)** | A: cierre semanal > 735 · B: cierre semanal < 686,75 · C: ninguno de los dos. |
+| **Invalidación** | Del sesgo bajista: cierre semanal > 735. De la estructura alcista de largo plazo: cierre semanal < 629,28. |
 
-### 3.2 Dólar (DXY)
+### 3.2 Dólar (DXY como señal; UUP como vehículo)
+
+**DXY es un índice:** no se negocia directamente; UUP (ETF), futuros DX y EURUSD tienen precio, unidad y riesgo distintos. El euro pesa ~57,6 % del índice ([ICE](https://www.ice.com/publicdocs/futures_us/ICE_Dollar_Index_FAQ.pdf)), pero un corto de EURUSD no replica los otros cinco componentes. **Ninguna orden copia un nivel del índice** a otro vehículo: el plan se calcula sobre la cotización de UUP.
 
 | | |
 |---|---|
-| **Estructura** | Fase alcista fuerte: mínimo 95,55 (27-ene-26) → 98,56 (ago-26) → 106,11 (máx. 52 semanas, 15-dic). RSI semanal 77,6 (sobrecompra), ADX semanal 32 con +DI 36 vs −DI 9. Mensual RSI 61. |
-| **Resistencias** | **106,52** (máx. abr-24) · **110,18** (máx. ene-25). Extensiones del último swing: 1,272 = **108,98** · 1,618 = **112,64**. |
-| **Soportes** | 104,6 (EMA21) · **103,1** (SMA50) · 101,1 (SMA10 mensual) · **100,6** (SMA200) · 98,56 · 95,55. Retrocesos del último tramo: 0,382 = 102,1 · 0,5 = 100,8. |
-| **Volumen** | Índice sin volumen: no hay Volume Profile (usar futuros o UUP si quieres). |
-| **Setup con R:R ≥ 2** | **Largo en pullback:** entrada ~104, stop 100,4 (debajo de la 200d), T1 108,98 (**1,4 R**), T2 112,64 (**2,4 R**), T3 110,18 (1,7 R). Riesgo medio por unidad ≈ 3,5 %. |
-| **Vehículos** | No cotiza directamente: ETF UUP, futuros DX, o **EURUSD corto** (~57 % del índice). |
-| **Escenarios** | Continuación alcista: 45 % · Pausa/corrección a 101–104: 40 % · Giro bajista (cierre semanal < 100,6): 15 %. |
-| **Riesgo propio** | Sobrecompra semanal extrema: entrar tras la ruptura, no perseguir. Giro de la Fed o intervención. |
+| **DXY (señal)** | Cierre 105,92 (14-dic). Máximos semanales confirmados 106,52 (abr-2024), 110,18 (ene-2025). Mínimos confirmados 100,16 (sep-2024), 96,22 (sep-2025), 95,55 (ene-2026), 98,56 (ago-2026). Máximo provisional 105,76 (sem. 11-dic). SMA50 103,06 · SMA200 100,56 · RSI semanal 75,9. |
+| **UUP (vehículo)** | Cierre 30,30. Máximo intradía histórico 30,76 (27-sep-2022); máximo confirmado 30,69 (dic-2024). EMA21 29,83 · SMA50 29,37 · SMA200 28,32. Mínimo provisional 28,14 (sem. 18-sep-2026). RSI semanal 79,8. |
+| **Plan UUP** | Largo en retroceso 29,37–29,83, stop 28,10 (bajo el mínimo provisional), objetivo 30,76: R = 0,54 (peor) a 1,09 → **sin setup**. El precio está a 1,5 % del máximo histórico: no hay recorrido para 2 R con un stop estructural. |
+| **Escenarios (hasta 29-ene-2027)** | Sobre DXY: A: cierre semanal > 106,52 · B: cierre semanal < 103,06 · C: ninguno. |
+| **Invalidación del sesgo alcista** | DXY: cierre semanal < 100,56 (SMA200). |
+| **Retirado** | El ejemplo "14 unidades de un derivado que mueva 1 € por punto": no identificaba contrato. |
 
 ### 3.3 Bonos largos (TLT)
 
 | | |
 |---|---|
-| **Estructura** | Rango de 2 años: **75,81** (31-oct-26 mín.) a **87,41** (27-feb-26). Precio 82,34, justo en la SMA200 (81,92). ATR diario 0,76 (0,9 %): compresión. ADX semanal 19: sin tendencia. Mensual: MACD plano. |
-| **Soportes** | **80,0–80,3** (SMA50 80,04 + SMA100 80,26 + VAL 2 años 80,18) · 77,5–77,9 (mínimos 2024-25) · **75,81** · 71,9 (oct-23, mínimo del ciclo). |
-| **Resistencias** | 82,5 (máx. semanal nov-26) · 85,7 (jun-26) · **87,4** (feb-26) · 88,6 (dic-23) · 92–93,4 (2023-24). |
-| **Volume Profile (2 años)** | POC 84,1 · VAL 80,2 · VAH 84,8. |
-| **Setup con R:R ≥ 2** | **Largo en retroceso:** entrada 80,0–80,5, stop 77,3, T1 85,7 (**1,8 R**), T2 87,4 (**2,4 R**). Riesgo ≈ 3,7 % por unidad. En el centro del rango (hoy) no hay ventaja. |
-| **Ruptura** | Cierre semanal > 87,4 → objetivo ~92–93,4. Cierre semanal < 75,8 → 71,9. |
-| **Escenarios** | Rango 76–87: 55 % · Ruptura alcista: 20 % · Ruptura bajista: 25 % (la Fed subiendo es viento en contra). |
-| **Nota** | Sorprende que TLT suba un 3,3 % en 3 meses con la Fed subiendo tipos: el mercado compra refugio. Confianza baja; si el IPC de enero sorprende al alza, el soporte de 80 cae rápido. |
+| **Estructura** | Cierre 82,34, **bajo** la SMA200 cotizada (83,51) y la SMA40 semanal (83,36). Máximos semanales confirmados 90,86 (feb-2026) y 87,79 (jun-2026); mínimo provisional 76,43 (sem. 9-oct-2026, sin confirmar). Último mínimo confirmado: 83,30 (may-2025), ya perforado. ATR diario 0,78 · semanal 1,92. RSI semanal 48,8. |
+| **Corrección de la versión anterior** | El "rango 75,81–87,41" y el VAL 80,18 procedían de la serie **ajustada** y de un perfil de volumen no válido. Retirados. |
+| **Soportes / resistencias** | Soporte: 80,4–81,0 (SMA50 80,43 · EMA21 80,99) · 76,43 (provisional). Resistencia: 83,4–83,5 (SMA40 sem./SMA200) · 87,79 · 90,86. |
+| **Plan** | Largo 80,43–80,99, stop 76,00, objetivos 87,79 / 90,86 (mitad en cada uno): R ponderado 1,67 (peor) a 2,01 → **sin setup**; además, por debajo de la SMA200 → veto de régimen (Jones). |
+| **Escenarios (hasta 29-ene-2027)** | A: cierre semanal > 83,51 · B: cierre semanal < 80,43 · C: ninguno. |
+| **Invalidación** | Del sesgo de rango: cierre semanal < 76,43. |
+| **Faltan** | Rendimiento a vencimiento, duración y valoración: sin ellos no hay juicio de valor (ver Buffett, §4). |
 
 ### 3.4 Oro (GLD)
 
 | | |
 |---|---|
-| **Estructura** | Parabólico en 2025 (+63,7 %), máximo **509,70 (29-ene-26)** y corrección de −38 % hasta **313,96 (25-nov-26)**. Hoy 335,36, bajo todas sus medias: SMA50 359 · SMA100 378 · SMA200 396. RSI semanal 37, ADX 24 con −DI dominante. |
-| **Zona clave (suelo)** | **300–314**: mínimo de nov-26 (313,96) + base de jun-25 (299,9) + POC 2 años (307,5). Perderlo con cierre semanal abre 233–195 (Fib macro 0,5–0,618: 234 y 194). |
-| **Suelos antiguos** | 168,3 (oct-23) · 150–157 (2021-22) · 114 (2013). |
-| **Resistencias** | **352,6–360** (Fib macro 0,236 + Fib rebote 0,236 + SMA50) · 388,7 (Fib 0,382) · 396 (SMA200) · 411,8 (0,5) · 429,4 (ago-26) · 509,7. |
-| **Setups** | **A (contra-tendencia, estilo Wyckoff *spring*):** entrada ~312 tras barrido de 314 y recuperación, stop 292, T1 359 (**2,35 R**), T2 389 (**3,85 R**); riesgo 6,4 % por unidad. **B (confirmación):** cierre semanal > 361, stop 330, T1 389 (0,9 R) / T3 435 (2,4 R): R:R pobre hasta que se acerque. |
-| **Escenarios** | Rango 300–360: 45 % · Pérdida de 300 (cae a 230): 30 % · Recuperación sobre 360: 25 %. |
-| **Contexto** | Dólar fuerte + Fed subiendo = viento en contra; fue el activo del "refugio" en 2025 y ahora cae con el riesgo: su correlación con el dólar es −0,39. |
+| **Estructura** | Máximo intradía **509,70 (29-ene-2026)**, confirmado. Máximo confirmado posterior 429,42 (ago-2026). Mínimo confirmado 363,32 (jun-2026), **perforado**. Mínimo provisional **313,96** (sem. 27-nov-2026). Cierre 335,36 bajo EMA21 343,92 · SMA50 359,04 · SMA100 377,67 · SMA200 396,20. RSI semanal 38,6. |
+| **Fibonacci** | Escala **log**, del mínimo mensual confirmado 168,30 (oct-2023) a 509,70: 0,236 = 392,4 · 0,382 = 333,8 · 0,5 = 292,9 · 0,618 = 257,0. El precio está sobre el 0,382. |
+| **Soportes / resistencias** | Soporte: 333,8 (Fib 0,382) · 313,96 (provisional) · 292,9 (Fib 0,5). Resistencia: 343,9 · 359,0 · 392–396 · 429,42. |
+| **Plan (contra tendencia)** | *Spring*: barrido bajo 313,96 y cierre semanal de vuelta encima; entrada 313,96–318, stop 294,23 (313,96 − 1 ATR semanal), objetivos 359,04 / 396,20 / 429,42 (un tercio cada uno): R ponderado 3,23 (peor) a 4,10; riesgo por unidad 7,5 %. **Pasa la regla de R:R, pero queda vetado** por régimen: precio bajo la SMA200 (veto de Jones). Solo alerta. |
+| **Escenarios (hasta 29-ene-2027)** | A: cierre semanal > 359,04 · B: cierre semanal < 313,96 · C: ninguno. |
+| **Invalidación** | Del escenario de suelo: cierre semanal < 292,9. |
 
-### 3.5 Bitcoin
+### 3.5 Bitcoin (BTC-USD de Yahoo para niveles; Binance BTCUSDT perpetuo para derivados)
+
+BTC cotiza 24/7: no hay "gap de fin de semana" como en una bolsa con cierre. El riesgo de fin de semana aquí es **movimiento brusco con liquidez baja, slippage y riesgo operativo/exchange**. Las barras semanales de Yahoo cierran en domingo UTC aunque aquí se agrupan por viernes (`W-FRI`) para alinearlas con el resto; un análisis solo-cripto puede usar semana natural.
 
 | | |
 |---|---|
-| **Estructura** | Máximo **126.198 (6-oct-25)** → mínimo **40.864 (5-dic-26)**: −67,6 %. Rebote hasta ~47.600 (cierre semanal). RSI semanal 27–28, mensual 38. Bajo SMA200 (69,4k), EMA50 semanal 74,3k. Mensual MACD −4.574. |
-| **Soportes** | **40.864** (mínimo de ciclo hasta hoy) · 28.800 (Fib macro 0,236, débil) · 15.600 (nov-22) · 4.100 (mar-20). |
-| **Resistencias** | **51.600** (EMA21) · **63.000** (SMA50) · 69.400 (SMA200) · **73.750** (máx. mar-24, flip) · 87.364 (máx. sep-26) · 126.198. |
-| **Volume Profile** | 5 años: POC 64.088 · VAL 58.124 · VAH 105.831: el precio salió por debajo del valor aceptado. |
-| **Derivados (Binance, 15-dic)** | Funding **+0,003 %/8h** (neutro, 3 % anual) · Interés abierto **4.864 M$**, el mínimo del último mes (media 5.653 M$): **desapalancamiento**, no exceso · Base −0,02 % · Ratio largos/cortos 2,58 (minoristas aún sesgados a largo, señal contraria débil). |
-| **Análogo de ciclo (n=2, poco fiable)** | Cierre de ciclo 2017-18: −84,1 % en 11,9 meses. 2021-22: −77,3 % en 12,4 meses. Ahora: −67,6 % en 14 meses. Sugiere que el suelo puede estar cerca **o** que puede faltar más caída; con dos casos no hay evidencia. |
-| **Setup con R:R ≥ 2** | **Largo escalonado:** entrada ~45.000, stop 39.500 (bajo el mínimo), T1 51,6k (**1,2 R**), T2 63k (**3,3 R**), T3 73,75k (**5,2 R**). **Riesgo por unidad ≈ 12 %** y ATR diario ≈ 7 %: tamaño mínimo. |
-| **Escenarios** | Rango 40,9k–52k: 45 % · Pérdida de 40,9k (hacia 28–30k): 30 % · Recuperación sobre 63k: 25 %. |
-| **Riesgos propios** | Liquidez Fed restrictiva, caídas de acciones tecnológicas, gaps de fin de semana, riesgo de exchange. |
+| **Estructura** | Máximo intradía **126.198,07 (6-oct-2025)**, confirmado. Mínimos semanales confirmados posteriores 60.074 (feb-2026) y 57.748 (jul-2026), **ambos perforados**. Mínimo provisional **40.863,93** (sem. 11-dic-2026). Cierre 45.696,64 bajo EMA21 52.231 · SMA50 63.643 · SMA200 69.563 · SMA100 72.724. RSI semanal 27,5. |
+| **Fibonacci** | Escala **log**, del mínimo mensual confirmado 15.599 (nov-2022) a 126.198: 0,382 = 56.782 · 0,5 = 44.369 · 0,618 = 34.669. El precio está entre 0,382 y 0,5. |
+| **Soportes / resistencias** | Soporte: 44.369 (Fib 0,5) · 40.864 (provisional) · 34.669 (Fib 0,618). Resistencia: 52.231 (EMA21) · 56.782 · 63.643 · 69.563 · 73.750 (máx. confirmado mar-2024). |
+| **Volatilidad** | ATR diario 3.229 (7,1 %) · semanal 7.799. Volatilidad anual (365) 48,9 %. |
+| **Plan A** | Entrada 44.000–46.000 con vela de rechazo, stop 39.500, objetivos 52.231 / 63.643 / 73.750 (un tercio cada uno): T1 = 0,96 R (peor) a 1,83 R; R ponderado 2,65 (peor) a 4,27. Riesgo por unidad 14,1 %. **Pasa la regla de R:R, pero queda vetado** por régimen (precio 34 % bajo la SMA200). Solo alerta. |
+| **Plan B** | Tras cierre semanal > EMA21 (52.231), entrada 52.231–54.000, stop 44.432 (EMA21 − 1 ATR semanal), objetivos 63.643 / 73.750: R ponderado 1,54 (peor) a 2,11 → **sin setup**. |
+| **Corrección** | La versión anterior aplicaba el stop 39.500 y T1 51.600 también a la entrada ">52k": con entrada 52.000, T1 da **−0,03 R**. Ahora cada gatillo tiene su propio plan. |
+| **Derivados (no reproducible)** | Basis, Binance BTCUSDT perpetuo, 15-dic-2026 13:36 UTC: funding +0,002782 %/8h · interés abierto 4.864 M$ · ratio largos/cortos 2,58 · base −0,023 %. Instantánea sin copia en el repositorio; no se usa en los cálculos. |
+| **Escenarios (hasta 29-ene-2027)** | A: cierre semanal > 52.231 · B: cierre semanal < 40.864 · C: ninguno. |
+| **Invalidación** | Del escenario de suelo: cierre semanal < 40.864. |
+| **Retirado** | Análogo de ciclo (n=2) y POC/VAL/VAH de 5 años: sin base reproducible. |
 | **Enlace** | [Gráfico en Basis](https://www.basischarts.com/terminal?symbol=BTCUSDT&exchange=binance&market=futures&tf=1d&src=mcp&via=market_candles) |
 
 ---
 
-## 4. La Junta opina (voz de cada miembro, estilo simulado)
+## 4. La Junta opina (simulación de estilos; paráfrasis, sin citas reales)
 
-| Miembro | Veredicto de 2–4 líneas |
+Protocolo de [06](../06-junta-directiva.md): el abogado del diablo habla **antes** del voto y del veto.
+
+**Abogado del diablo (Soros, sin voto):** la junta coincide en "no hacer nada", y eso es cómodo. Con el precio lejos de las medias, la mejor relación R:R está justo donde nadie quiere comprar: oro y Bitcoin. ¿Qué haría falta para que estéis equivocados? Que el empleo de enero se rompa y la Fed gire.
+**Respuesta registrada (Jones):** el R:R no es probabilidad. Con el precio bajo la SMA200, la regla de régimen prevalece; esos planes quedan como alertas, no como posiciones.
+
+| Miembro | Veredicto |
 |---|---|
-| **Jones** (presidente de riesgo) | Casi todo está bajo la 200 días: **no hay largos de acciones, oro ni cripto**. Solo el dólar cumple la regla con claridad; los bonos largos, justo en el límite (+0,5 % sobre la 200d). Riesgo total abierto, máximo 2 % del capital mientras el régimen sea este. |
-| **Druckenmiller** | La liquidez se endurece: la Fed sube, el dólar se fortalece. Eso es un viento en contra para oro, cripto y emergentes. Solo concentraría en la idea mejor: **largo dólar**. No diversificar con ideas mediocres. |
-| **Buffett** | Mira SPY solo como indicador. Una corrección del 10 % no es una oportunidad si no entiendes qué compras; para oro y Bitcoin no hay flujo de caja que valorar. Bonos largos: no los he valorado con rendimientos reales (no los he consultado), y su duración es un riesgo. Esperar. |
-| **Soros** (abogado del diablo) | La narrativa dominante (la Fed seguirá subiendo y el dólar seguirá fuerte) es la que ya recoge el precio. Pregunta: ¿qué pasa si el empleo se rompe en enero? DXY sobrecomprado y Bitcoin en pánico son ideas reflexivas en los dos extremos. |
-| **O'Neil** | El mercado está en corrección: **efectivo**. Sin líderes con base ni ruptura. No comprar nada de acciones hasta que el índice recupere la 200d con volumen. |
-| **Minervini** | Sin Trend Template cumplido en ningún activo de renta variable. No hay setups; quien opere ahora lo hace con riesgo alto. Esperar la ruptura de 735. |
-| **Wyckoff** | SPY está en fase de distribución → declive probable, con zona de causa 686–735. Oro es el candidato a **acumulación** (300–314): vigilar *spring* y su test con volumen bajo. Bitcoin: ¿selling climax el 5-dic con vela larga? Falta el *secondary test*. |
-| **Livermore** | No pelees con el precio: dólar arriba, el resto abajo. Compra la fuerza (dólar) o no compres. Con las pirámides: prueba pequeña y añade solo si va a favor. |
-| **Raschke** | Para el swing de corto: rebotes en rango (TLT en 80, SPY en 686) con stops ajustados; **no operes Bitcoin con ese tamaño de ATR**. Un plan por activo y un diario. |
-| **Gann** (consultivo) | El 50 % del último gran rango de SPY (734) coincide con las medias: nivel de tiempo-precio clave. En BTC, doce meses desde el máximo caen en oct–dic 2026: fecha de giro posible. Sin voto. |
+| **Jones** (presidente de riesgo) | 17 de 18 activos bajo la SMA200 cotizada. **Veto** a largos en oro y Bitcoin aunque su R ponderado pase. TLT también está bajo la 200d. Riesgo bruto abierto máximo 2 % mientras dure este régimen. |
+| **Druckenmiller** | La única tendencia limpia es el dólar, pero en UUP no hay recorrido para 2 R con stop estructural. Concentrar en una idea mediocre no es concentrar en la mejor. Esperar. |
+| **Buffett** (simulación histórica) | SPY solo como termómetro. Oro y Bitcoin no generan flujo de caja que valorar. Bonos largos: **sin veredicto**, faltan rendimiento, duración y valoración. |
+| **O'Neil** | Mercado en corrección: efectivo. Revisar largos solo con cierre semanal sobre 735 con volumen. |
+| **Minervini** | Ningún activo cumple la plantilla de tendencia. Sin setups. |
+| **Wyckoff** | Oro y Bitcoin: candidatos a buscar una *spring* o un test del mínimo, pero 313,96 y 40.864 siguen siendo **provisionales**. Falta el test. |
+| **Livermore** | No luchar contra la cinta: todo baja salvo el dólar. Prueba pequeña solo si el mercado confirma. |
+| **Raschke** | Rebote táctico en SPY o TLT solo con su propio plan y R calculado a la peor entrada; hoy ninguno pasa. No operar Bitcoin con un ATR del 7 % diario y tamaño normal. |
+| **Gann** (consultivo, sin voto) | Lectura de tiempo y precio como heurística sin poder predictivo demostrado; no aporta nivel operativo. |
 
 ### Mapa de acuerdos y desacuerdos
 
-| Tema | Coinciden | Discrepan |
+| Tema | A favor | En contra o sin veredicto |
 |---|---|---|
-| Acciones largas ahora | Jones, O'Neil, Minervini, Druckenmiller (no) | Raschke (rebotes tácticos) |
-| Dólar largo | Jones, Livermore, Druckenmiller | Soros (riesgo de giro) |
-| Oro | Wyckoff (acumulación posible) | Jones/Druckenmiller (viento en contra) |
-| Bitcoin | Wyckoff/Gann (zona de giro posible) | Jones, Druckenmiller, Raschke (volatilidad y régimen) |
-| TLT | Raschke, Buffett (cupón) | Jones (sin tendencia), Soros (Fed) |
-
-**Alerta de la junta:** coinciden en "poco riesgo". Eso suele ser lo cómodo y a veces lo erróneo: Soros señala que en pánico el mejor R:R se concentra justo donde nadie quiere comprar (BTC, oro, SPY bajo 686). La respuesta del presidente de riesgo es que **R:R no es probabilidad**: sin confirmación, el precio puede seguir cayendo.
+| Largos en acciones ahora | — | Jones, O'Neil, Minervini, Druckenmiller |
+| Dólar largo (UUP) | Livermore (tendencia) | Druckenmiller y Jones (sin recorrido: 1,09 R como máximo) |
+| Oro *spring* | Wyckoff (candidato) | Jones (veto de régimen) |
+| Bitcoin plan A | Wyckoff, Soros (contrarian) | Jones (veto), Raschke (volatilidad) |
+| TLT | — | Jones (bajo la 200d; R 1,67) · Buffett: **sin veredicto** |
 
 ---
 
-## 5. Síntesis: qué pondría la junta
+## 5. Síntesis: qué haría la junta
 
-**Decisión de cartera (condicional, no es una orden):**
+**Regla de R:R del proyecto** ([04 §0](../04-escenarios.md)): se calcula el **R ponderado** del plan de salida declarado (fracciones iguales entre objetivos, salvo que se declaren otras) con la **peor entrada** del rango. Debe ser **≥ 2**, y el T1 tiene que quedar por encima (largo) o por debajo (corto) de toda entrada posible. Además, el **veto de régimen** de Jones prevalece.
 
-| Prioridad | Mercado | Acción | Condición de entrada | Stop | Objetivos | R:R | Tamaño |
-|---|---|---|---|---|---|---|---|
-| **1** | **Dólar (DXY / UUP / EURUSD corto)** | Largo en retroceso | Compra en 103–104,6 (EMA21–SMA50) con vela de rechazo | 100,4 | 108,98 · 112,64 | 1,4 → 2,4 | 0,5 % de riesgo |
-| **2** | **Bonos largos (TLT)** | Largo en el extremo del rango | 80,0–80,5 con rechazo | 77,3 | 85,7 · 87,4 | 1,8 → 2,4 | 0,25–0,5 % |
-| **3** | **Oro (GLD)** | **Alerta, sin posición** | *Spring*: barrido de 314 y cierre semanal sobre 314 | 292 | 359 · 389 | 2,35 → 3,85 | 0,25 % (solo con la señal) |
-| **4** | **Bitcoin** | **Alerta, sin posición base** | Cierre semanal > 52k **o** *test* del mínimo con volumen menor | 39,5k | 51,6k · 63k · 73,75k | 1,2 → 5,2 | 0,25 % máx. |
-| **5** | **S&P 500** | **Sin largos**; corto táctico solo con ruptura | Cierre semanal < 686,75 (corto) · cierre semanal > 735 (revisar largo) | 712 | 626 · 584 | 2,07 → 3,6 | 0,25–0,5 % |
+| Plan | Vehículo | Entrada | Stop | Objetivos | R ponderado (peor → mejor) | Resultado |
+|---|---|---|---|---|---|---|
+| SPY-L | SPY | 735,39–745 | 685 | 781,62 | 0,61 → 0,92 | **Sin setup** |
+| SPY-C | SPY (corto tras cierre sem. < 686,75) | 675–686,75 | 712 | 629,28 | 1,24 → 2,28 | **Sin setup** (peor entrada < 2 R) |
+| UUP-L | UUP | 29,37–29,83 | 28,10 | 30,76 | 0,54 → 1,09 | **Sin setup** |
+| TLT-L | TLT | 80,43–80,99 | 76,00 | 87,79 · 90,86 | 1,67 → 2,01 | **Sin setup** + veto de régimen |
+| GLD-L | GLD (*spring*) | 313,96–318 | 294,23 | 359,04 · 396,20 · 429,42 | 3,23 → 4,10 | Pasa el R:R · **vetado** (bajo la SMA200) → alerta |
+| BTC-A | BTC | 44.000–46.000 | 39.500 | 52.231 · 63.643 · 73.750 | 2,65 → 4,27 | Pasa el R:R · **vetado** (bajo la SMA200) → alerta |
+| BTC-B | BTC (tras cierre sem. > 52.231) | 52.231–54.000 | 44.432 | 63.643 · 73.750 | 1,54 → 2,11 | **Sin setup** |
 
-**Reglas de conjunto:**
-- **Riesgo total abierto ≤ 2 %** del capital (régimen de shock de tipos). Máximo 3 posiciones. Posiciones inversamente correlacionadas (dólar vs oro/cripto) no suman riesgo igual, pero **no cuentes con la cobertura en un cisne negro**.
-- **Hoy, lo que haría:** 100 % de lo comprometido a **esperar**; entradas solo en niveles. Prioridad 1 (dólar) es la única que va **a favor** de tendencia y régimen; la 2 (TLT) es la mejor relación con riesgo definido, con confianza baja.
-- **Fórmula de tamaño:** `Unidades = (Capital × riesgo%) / |entrada − stop|`. Ejemplo para 10.000 € y 0,5 % = 50 € de riesgo: con 3,6 puntos de stop en DXY, 14 unidades de un derivado que mueva 1 € por punto, etc. Con apalancamiento, el stop sigue mandando: calcula el peor caso con un gap.
-- **Eventos que cambian todo:** NFP 8-ene, IPC 13-ene, FOMC 27-ene. **Reduce a la mitad el tamaño antes de cada uno.**
+R por objetivo, riesgo por unidad y comprobación de T1 en `planes_rr.csv`.
 
-**Qué haría falta ver para cambiar de opinión:**
-- SPY: cierre semanal > 735 con volumen (giro al alza) o < 626 mensual (fin de la corrección y comienzo de mercado bajista).
-- DXY: cierre semanal < 100,6 (fin de la tendencia).
-- BTC: cierre semanal < 40.864 (próximo soporte relevante 28,8k).
-- Oro: cierre semanal < 300 (cae a la zona de 230).
+**Decisión de la junta:** **ninguna posición**. Dos alertas (GLD *spring* y BTC A) que solo pasarían a plan si el régimen cambia (cierre sobre la SMA200) o si aceptas explícitamente operar contra el veto, con el tamaño mínimo.
+
+**Reglas de riesgo del conjunto:**
+- **Riesgo bruto abierto** = suma del riesgo nominal hasta el stop de todas las posiciones, **sin descontar correlaciones**. Dos posiciones del 1 % cuentan como 2 %. La correlación y las coberturas se informan aparte. En este régimen el máximo es **2 %**; prevalece sobre el límite general de [04](../04-escenarios.md) (5–6 %) porque **el límite más estricto siempre manda**.
+- **Tamaño** (`tools/bct.py:tamano_posicion`): unidades = mínimo entre (capital × riesgo %) / (riesgo por unidad + costes) y (capital × exposición máxima) / (precio × multiplicador). Ejemplo GLD con 10.000 € y 0,25 %: 25 € / 23,77 por unidad → **1 participación** (318 € de exposición). Ejemplo BTC A: 25 € / 6.500 por BTC → 0 unidades enteras; con fracciones serían 0,0038 BTC. La función avisa cuando el tamaño viable es cero.
+- **Riesgo planificado ≠ pérdida máxima:** un stop no garantiza el precio de ejecución ([SEC](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-15)). Ver el procedimiento de *gap* en [04](../04-escenarios.md).
+- **Eventos:** nóminas 8-ene, IPC 13-ene y FOMC 26–27-ene-2027: reducir el tamaño a la mitad antes de cada uno.
+
+**Qué cambiaría la decisión:** SPY con cierre semanal > 735 (revisar largos con nuevo plan) · GLD o BTC con cierre semanal sobre su SMA200 (se levanta el veto; recalcular) · DXY con cierre semanal < 100,56 (fin del sesgo dólar) · BTC con cierre semanal < 40.864 o GLD < 313,96 (se cancela la alerta).
 
 ---
 
 ## 6. Riesgos y limitaciones
 
-1. **Datos:** `yfinance` es no oficial; precios ajustados por dividendos (SPY/TLT) y contratos continuos (CL=F) tienen artefactos. DXY y BTC incluyen la barra de hoy sin cerrar. Verifica niveles clave en tu plataforma antes de operar.
-2. **Régimen:** una Fed subiendo + dólar fuerte + IA bajo presión es un entorno donde las correlaciones suben y la diversificación "de papel" falla.
-3. **Probabilidades subjetivas:** no son estadísticas.
-4. **Apalancamiento:** no lo incluyas hasta que el plan funcione en papel (Alpaca *paper*).
-5. **Cripto:** riesgo de exchange, gaps de fin de semana, regulación.
-6. **No sé tu capital, horizonte ni apalancamiento:** el plan de tamaño es genérico.
-7. **Sesgo de la junta:** es una simulación; que coincida con tu intuición no la valida.
+1. **Datos:** `yfinance` es no oficial. Copia congelada y validada (sin filas eliminadas; ver `resumen.json`), pero **sin segunda fuente** para los niveles: verifica en tu plataforma antes de operar. CL=F y HG=F son contratos continuos con saltos de *rollover*.
+2. **Régimen:** con la Fed subiendo y el dólar fuerte, las correlaciones pueden cambiar; la matriz de 3 años no garantiza la del próximo trimestre.
+3. **Escenarios sin probabilidades:** no hay muestra para calibrarlas.
+4. **Ejecución:** *gaps* en SPY/TLT/GLD/UUP (mercados con cierre); en BTC 24/7, movimientos bruscos de fin de semana, slippage y riesgo de exchange.
+5. **Capas no verificadas:** ver §0.
+6. **Sesgo de la junta:** es una simulación; que coincida con tu intuición no la valida.
 
-> **Pregunta incómoda final (Livermore):** *"¿Quieres estar dentro porque ves un nivel, o porque te da miedo perderte el rebote?"*
+> **Pregunta incómoda final (Livermore, simulado):** si todos los planes que pasan el R:R están vetados por régimen, ¿quieres operar porque ves un nivel o porque te incomoda estar en efectivo?
 
 ---
 
-**Fuentes de contexto macro (sin verificar):** [Saxo – Market Quick Take 11-dic-2026](https://www.home.saxo/content/articles/macro/market-quick-take---nosedive-in-global-risk-sentiment-continues---11-december-2026-11122026) · [investingLive – rout en bolsa](https://investinglive.com/news/investinglive-americas-market-news-wrap-a-rout-in-stock-markets/) · [Yahoo Finance – sentimiento cripto](https://finance.yahoo.com/news/crypto-sentiment-hits-extreme-fear-044559245.html)
+## 7. Conclusiones retiradas de la versión anterior (changelog)
+
+| Retirado | Motivo |
+|---|---|
+| Prioridad 1 "largo dólar" (DXY 104,6/100,4/112,64; "1,4 → 2,4 R") | R real 1,91 a la entrada citada; niveles del índice copiados a vehículos; en UUP no hay setup. |
+| Prioridad 2 "largo TLT" (80,0–80,5/77,3/85,7/87,4) | Niveles de la serie ajustada; en cotización está bajo la 200d y el R ponderado da 1,67. |
+| BTC "1,2 → 5,2 R" con entrada > 52k | Mezclaba gatillos; T1 negativo. |
+| `vs ATH` (−10,5 %, −32,4 %, −63,3 %, −41,1 %) | Mezcla de bases; recalculado con las dos bases. |
+| Suelos de nov-2026 como "confirmados" | Imposible con fractales semanales de orden 13 o mensuales de orden 6. |
+| POC/VAH/VAL de SPY, TLT, GLD y BTC | No eran volumen negociado a ese precio. |
+| Probabilidades 40/40/20, etc. | Sin horizonte ni exclusión mutua, y sin calibrar. |
+| Pesos de selección 25/20/25/20/10 | Nunca se calcularon notas. |
+| ADX/DI, RSI y MACD mensuales, análogo de ciclo BTC | No reproducibles con el script. |
+| "IPC más alto de lo esperado", "el mercado compra refugio", "vencimiento 25-dic" | Sin consenso trazable, causalidad no probada, producto no identificado. |
+| Buffett "a favor de TLT por cupón" | Contradecía su propia intervención. |
+
+---
+
+**Prensa de contexto (no verificada, no usada en cálculos):** [Saxo – Market Quick Take 11-dic-2026](https://www.home.saxo/content/articles/macro/market-quick-take---nosedive-in-global-risk-sentiment-continues---11-december-2026-11122026) · [investingLive – rout en bolsa](https://investinglive.com/news/investinglive-americas-market-news-wrap-a-rout-in-stock-markets/) · [Yahoo Finance – sentimiento cripto](https://finance.yahoo.com/news/crypto-sentiment-hits-extreme-fear-044559245.html)
+
+*Material educativo, no es asesoramiento financiero. Operar conlleva riesgo de pérdida de capital; consulta con un asesor independiente.*

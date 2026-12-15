@@ -4,9 +4,10 @@
 
 ## 0. Reglas que se aplican siempre
 
-1. **Riesgo por operación fijo y pequeño** (0,25–1 % del capital). Riesgo total abierto ≤ 5–6 %.
-2. **Stop antes de entrar**, en un nivel que invalide la tesis (estructura), no en una cifra cómoda.
-3. **R:R ≥ 2:1** (idealmente 3:1). Si no llega, no se entra.
+1. **Riesgo por operación fijo y pequeño** (0,25–1 % del capital). **Riesgo bruto abierto** (suma nominal del riesgo hasta el stop de **todas** las posiciones, sin descontar correlaciones) ≤ 5–6 % como límite general. **Precedencia:** si un análisis o régimen fija un límite más estricto (p. ej. 2 % en un shock de tipos), **manda el más estricto**. La correlación, la concentración y las coberturas demostrables se informan aparte; nunca reducen el cómputo.
+   - Tamaño = mínimo entre el que permite el riesgo al stop (incluidos costes) y el que permite la exposición máxima (≤ 100 % del capital sin margen); en derivados, con multiplicador y moneda del contrato ([03 §2.7](03-quant-formulas-herramientas.md#27-r-stops-tamaño-y-riesgo-abierto)). Si sale 0, no hay operación.
+2. **Stop antes de entrar**, en un nivel que invalide la tesis (estructura), no en una cifra cómoda. En un **largo** va por debajo de la entrada; en un **corto**, por encima. El stop limita el riesgo **planificado**, no la pérdida máxima: un *gap* o falta de liquidez puede ejecutarlo peor.
+3. **R:R ≥ 2** con esta definición única (vale para todo el proyecto, la junta y los análisis): se calcula el **R ponderado del plan de salida declarado** (fracciones iguales entre los objetivos, salvo que se declaren otras) usando la **peor entrada** del rango; además, el T1 debe estar por encima de toda entrada posible (largo) o por debajo (corto). Si el plan de entrada es un rango, se publican R mínimo y máximo. Si no llega a 2, **sin setup**. El R ponderado no es esperanza: no incluye la probabilidad de alcanzar cada objetivo.
 4. **Con el marco mayor**; contra él, tamaño reducido y objetivo corto.
 5. **Nunca promediar a la baja** una operación técnica perdedora. Sí se puede *añadir a ganadoras* con stop subido.
 6. **Un plan escrito por operación:** tesis, entrada, stop, objetivos, qué la invalida, tamaño.
@@ -20,7 +21,7 @@
 |---|---|---|---|---|---|
 | 1 | **Tendencia alcista sana** | HH/HL, precio > 50/200, ADX > 25, volumen en alzas | Comprar pullbacks a 21 EMA/50, Fib 0,382–0,618, AVWAP; stop bajo el HL; salir parcial en extensiones | Perseguir velas extendidas (> 3–4 ATR de la 50) | HL, MAs, AVWAP, Fib, canal |
 | 2 | **Tendencia bajista** | LH/LL, precio < 50/200 | Cortos o fuera de mercado; vender rebotes a resistencia/EMA 21; en largo plazo, caja | "Comprar porque está barato" sin giro estructural | LH, resistencias, MAs, Fib de rebote |
-| 3 | **Rango lateral** | Techo y suelo repetidos, ADX < 20 | Comprar suelo/vender techo con stops estrechos; o esperar a la ruptura | Operar el centro del rango | Rectángulo, POC, VAH/VAL |
+| 3 | **Rango lateral** | Techo y suelo repetidos, ADX < 20 | Comprar suelo/vender techo con stops estrechos; o esperar a la ruptura | Operar el centro del rango | Rectángulo; POC/VAH/VAL solo si hay Volume Profile real |
 | 4 | **Ruptura (breakout)** | Cierre más allá del nivel, volumen ≥ 1,5× | Entrar en la ruptura o en el retest; stop bajo el nivel | Entrar con mecha sin cierre; sin volumen | Pivote, nivel, volumen |
 | 5 | **Falsa ruptura** | Vuelve al interior en 1–3 velas | Salir ya; considerar la operación contraria hacia el otro extremo del rango | Aguantar "porque volverá" | Marca *FB*, siguiente nivel |
 | 6 | **Retest tras ruptura** | Precio vuelve al nivel roto | Entrada de menor riesgo si el nivel aguanta (flip) | Entrar sin vela de confirmación | Zona flip |
@@ -52,9 +53,9 @@
 | **Alcanza objetivo Fib 1,272/1,618** | Parciales; resto con *trailing* (21 EMA, Chandelier 3 ATR). |
 | **Tocas el stop** | Salir; revisar sin recriminación. Reentrada solo con nuevo setup completo. |
 | **Rompe el nivel de invalidación pero "crees" en la tesis** | Sales igualmente; si la tesis sigue, vuelves a entrar con nueva señal. |
-| **Gap en contra pasa tu stop** | Cerrar en la apertura (o con límite razonable); ajustar tamaño futuro por riesgo de gap. |
+| **Gap en contra pasa tu stop** | **Procedimiento de contingencia:** (1) Al abrir, comprueba si el stop se ejecutó, total o parcialmente, y a qué precio. (2) Si sigue abierta exposición, envía una orden para cerrarla. Una orden **límite** puede **no ejecutarse**; si usas límite, fija de antemano un tiempo máximo (p. ej. 5–15 min) y, si no se llena o se llena parcialmente, cancélala y cierra el resto **a mercado** asumiendo el deslizamiento. (3) Si el valor está suspendido o sin liquidez, la posición sigue abierta: anótalo, reduce el resto de la cartera si el riesgo bruto supera el límite y repite el paso 2 en cuanto haya negociación. (4) La posición **no está cerrada** hasta ver la ejecución confirmada. (5) Registra la pérdida real frente a la planificada y ajusta el tamaño futuro por riesgo de gap. Ningún stop garantiza la pérdida limitada ([SEC](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-15)). |
 | **Posición ganadora grande en cartera** | Revisa concentración; recorta si pasa del límite (p. ej. 20–25 %). |
-| **Dos operaciones correlacionadas** | Cuenta como una sola para el riesgo total. |
+| **Dos operaciones correlacionadas** | Suma el riesgo de las dos al riesgo bruto (1 % + 1 % = 2 %). Informa aparte de la correlación: no reduce el cómputo, y las coberturas "inversas" pueden fallar a la vez en un cambio de régimen. |
 
 ## 3. Escenarios psicológicos y operativos
 
@@ -74,10 +75,10 @@
 
 - [ ] ¿Cuál es el contexto (mercado, sector, VIX, macro)?
 - [ ] ¿Qué dice el marco mayor (mensual/semanal)?
-- [ ] ¿Dónde estoy respecto a niveles (suelos/techos, Fib, MAs, AVWAP, POC)?
-- [ ] ¿Hay confluencia ≥ 7/10 ([§18 del catálogo](01-marcaciones-grafico.md#18-protocolo-del-gráfico-ultra-definido))?
-- [ ] ¿Cuál es la entrada, el stop y el objetivo? ¿R:R ≥ 2?
-- [ ] ¿Cuánto arriesgo en € y en %? ¿Calza con el riesgo total abierto?
+- [ ] ¿Dónde estoy respecto a niveles (suelos/techos **confirmados o provisionales**, Fib con escala declarada, MAs, AVWAP; POC solo con Volume Profile real)? ¿Serie cotizada para niveles?
+- [ ] ¿Cuántas confluencias marca la checklist del [§18 del catálogo](01-marcaciones-grafico.md#18-protocolo-del-gráfico-ultra-definido)? (≥ 7/10 es una **checklist editorial sin calibración**, no una probabilidad ni una ventaja demostrada).
+- [ ] ¿Cuál es la entrada (o rango), el stop y los objetivos? ¿R ponderado ≥ 2 con la peor entrada y T1 al lado correcto de toda entrada?
+- [ ] ¿Cuánto arriesgo en € y en %? ¿Cabe en el riesgo **bruto** abierto (límite más estricto vigente)? ¿Y en la exposición máxima?
 - [ ] ¿Hay eventos próximos (earnings, FOMC)?
 - [ ] ¿Liquidez y spread aceptables?
 - [ ] ¿Qué invalida la tesis?
@@ -89,9 +90,10 @@
 Activo / marco:
 Sesgo (marco mayor):
 Setup (nombre y confluencias):
-Entrada:           Stop:            R en € / %:
-Objetivos:  T1 ___ (R=__)  T2 ___ (R=__)  T3 ___ (R=__)
-Tamaño:            Riesgo total abierto tras la operación:
+Vehículo (ticker, mercado, moneda, multiplicador) y serie de los niveles (cotizada):
+Entrada (precio o rango):     Stop (lado de protección):     R en € / %:
+Objetivos:  T1 ___ (R peor/mejor=__)  T2 ___  T3 ___   Fracciones de salida:   R ponderado (peor entrada):
+Tamaño (mín. por riesgo y por exposición):     Riesgo bruto abierto tras la operación:
 Invalidación de la tesis:
 Eventos próximos:
 Gestión (BE, parciales, trailing):
