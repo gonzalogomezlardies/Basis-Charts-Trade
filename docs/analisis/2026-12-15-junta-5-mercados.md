@@ -133,9 +133,9 @@ Vencimiento trimestral de opciones **25-dic** · Nóminas EEUU **8-ene-2027** ·
 
 | Miembro | Veredicto de 2–4 líneas |
 |---|---|
-| **Jones** (presidente de riesgo) | Casi todo está bajo la 200 días: **no hay largos de acciones, oro ni cripto**. Solo el dólar cumple la regla. Riesgo total abierto, máximo 2 % del capital mientras el régimen sea este. |
+| **Jones** (presidente de riesgo) | Casi todo está bajo la 200 días: **no hay largos de acciones, oro ni cripto**. Solo el dólar cumple la regla con claridad; los bonos largos, justo en el límite (+0,5 % sobre la 200d). Riesgo total abierto, máximo 2 % del capital mientras el régimen sea este. |
 | **Druckenmiller** | La liquidez se endurece: la Fed sube, el dólar se fortalece. Eso es un viento en contra para oro, cripto y emergentes. Solo concentraría en la idea mejor: **largo dólar**. No diversificar con ideas mediocres. |
-| **Buffett** | Mira SPY solo como indicador. Una corrección del 10 % no es una oportunidad si no entiendes qué compras; para oro y Bitcoin no hay flujo de caja que valorar. Bonos largos a este precio: tiene una rentabilidad por cupón atractiva, pero su duración es un riesgo. Esperar. |
+| **Buffett** | Mira SPY solo como indicador. Una corrección del 10 % no es una oportunidad si no entiendes qué compras; para oro y Bitcoin no hay flujo de caja que valorar. Bonos largos: no los he valorado con rendimientos reales (no los he consultado), y su duración es un riesgo. Esperar. |
 | **Soros** (abogado del diablo) | La narrativa dominante (la Fed seguirá subiendo y el dólar seguirá fuerte) es la que ya recoge el precio. Pregunta: ¿qué pasa si el empleo se rompe en enero? DXY sobrecomprado y Bitcoin en pánico son ideas reflexivas en los dos extremos. |
 | **O'Neil** | El mercado está en corrección: **efectivo**. Sin líderes con base ni ruptura. No comprar nada de acciones hasta que el índice recupere la 200d con volumen. |
 | **Minervini** | Sin Trend Template cumplido en ningún activo de renta variable. No hay setups; quien opere ahora lo hace con riesgo alto. Esperar la ruptura de 735. |
