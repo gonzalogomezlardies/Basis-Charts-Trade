@@ -26,7 +26,7 @@ Cuando el usuario pida un "análisis" de un gráfico/activo:
 6. **Datos:** niveles, stops y órdenes con la serie **cotizada**; rendimientos con la **ajustada**. Solo barras cerradas y swings **confirmados** (si no, "provisional"). Volume Profile/POC/VAH/VAL solo con datos precio-volumen reales. Si una capa no tiene datos, "no disponible".
 7. **Riesgo:** R:R ≥ 2 = R ponderado del plan de salida con la **peor** entrada y T1 al lado correcto de toda entrada; riesgo **bruto** abierto (sin descontar correlaciones), y prevalece el límite más estricto; tamaño limitado por riesgo **y** exposición. Ver `docs/04-escenarios.md` §0.
 8. Si una petición se puede hacer mejor de otra forma o tiene un fallo, decirlo antes de ejecutar.
-9. Código: usar `tools/bct.py` (probado con `pytest tests/`); reproducir el análisis de dic-2026 con `python tools/analisis_2026_12_14.py`.
+9. Código: usar `tools/openmarket.py` (probado con `pytest tests/`); reproducir el análisis de dic-2026 con `python tools/analisis_2026_12_14.py`.
 
 ## Junta directiva
 Si el usuario escribe `junta: ...`, `junta completa: ...`, `pregunta a <nombre>: ...` o `junta en modo comité de riesgo: ...`, responde según `docs/06-junta-directiva.md`:

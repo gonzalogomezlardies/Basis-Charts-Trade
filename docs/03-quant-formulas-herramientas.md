@@ -68,12 +68,12 @@ pip install yfinance pandas numpy scipy statsmodels matplotlib mplfinance
 
 ## 2. Código base
 
-> **Estado verificable:** el código canónico está en [`tools/bct.py`](../tools/bct.py) y se comprueba con `pytest tests/` ([`tests/test_bct.py`](../tests/test_bct.py): serie vacía, OHLC imposible, volumen cero, RSI plano y en calentamiento, swings sin barras futuras, doble suelo sin rebote, Fibonacci lineal frente a log, R con signo por lado, compra con capital insuficiente, riesgo bruto, Sharpe 252/365, VaR/ES, ruina, delta frente a N(d2)). Los fragmentos de esta sección son **extractos**: si difieren del archivo, manda el archivo. Versiones probadas: Python 3.13, pandas 3.0.5, numpy 2.5.3; `yfinance` 1.8.0 solo para descargar. No es una herramienta de ejecución de órdenes.
+> **Estado verificable:** el código canónico está en [`tools/openmarket.py`](../tools/openmarket.py) y se comprueba con `pytest tests/` ([`tests/test_openmarket.py`](../tests/test_openmarket.py): serie vacía, OHLC imposible, volumen cero, RSI plano y en calentamiento, swings sin barras futuras, doble suelo sin rebote, Fibonacci lineal frente a log, R con signo por lado, compra con capital insuficiente, riesgo bruto, Sharpe 252/365, VaR/ES, ruina, delta frente a N(d2)). Los fragmentos de esta sección son **extractos**: si difieren del archivo, manda el archivo. Versiones probadas: Python 3.13, pandas 3.0.5, numpy 2.5.3; `yfinance` 1.8.0 solo para descargar. No es una herramienta de ejecución de órdenes.
 > **Reproducir el análisis de diciembre de 2026:** `python tools/analisis_2026_12_14.py` (lee la copia congelada `data/snapshots/2026-12-14/`).
 
 ### 2.1 Descarga y validación
 ```python
-from bct import descargar, validar_ohlcv
+from openmarket import descargar, validar_ohlcv
 # 'cotizado' (auto_adjust=False) para niveles, stops y órdenes; 'ajustado' (auto_adjust=True) para rendimientos.
 df_q, informe = descargar("SPY", ajuste="cotizado", inicio="2015-01-01", fin="2026-12-15")  # fin exclusivo
 df_a, _       = descargar("SPY", ajuste="ajustado",  inicio="2015-01-01", fin="2026-12-15")
@@ -86,7 +86,7 @@ print(informe)   # filas eliminadas por duplicado, NaN, precio no positivo, OHLC
 def rsi(close, n=14, calentamiento=None):
     """RSI de Wilder. Primeras 3·n barras: NaN = 'sin señal' (regla del proyecto para estabilizar
     la media de Wilder). Tramo plano: 50. Solo subidas: 100. Solo bajadas: 0."""
-    ...  # ver tools/bct.py
+    ...  # ver tools/openmarket.py
 
 def vwap_anclado(df, desde):
     """ValueError si el ancla está fuera de la serie; NaN (indefinido) donde el volumen acumulado es 0."""

@@ -24,7 +24,7 @@
 **Datos (reproducibles):**
 - Copia congelada: [`data/snapshots/2026-12-14/`](../../data/snapshots/2026-12-14/METADATA.json) — Yahoo Finance vía `yfinance` 1.8.0, `interval=1d`, `start=1900-01-01`, `end=2026-12-15` (exclusivo), descargado en UTC según `METADATA.json`. Cada ticker en dos series: **cotizado** (`auto_adjust=False`: niveles, stops, entradas) y **ajustado** (`auto_adjust=True`: rendimientos, correlaciones, volatilidad).
 - Script: `python tools/analisis_2026_12_14.py` → [`datos/2026-12-14/`](datos/2026-12-14/) (`regimen_18_activos.csv`, `correlaciones_3a.csv`, `planes_rr.csv`, `resumen.json` con niveles, swings y la validación OHLCV de cada serie).
-- Swings: fractales **causales** (`tools/bct.py:swings_confirmados`): un extremo semanal de orden 13 solo cuenta como confirmado cuando han cerrado 13 semanas posteriores; mensual de orden 6, seis meses. Lo que no cumple eso se llama **mínimo/máximo provisional**.
+- Swings: fractales **causales** (`tools/openmarket.py:swings_confirmados`): un extremo semanal de orden 13 solo cuenta como confirmado cuando han cerrado 13 semanas posteriores; mensual de orden 6, seis meses. Lo que no cumple eso se llama **mínimo/máximo provisional**.
 - Semanas = viernes (`W-FRI`), meses naturales; la barra en curso se excluye.
 - **No reproducible (fuera de la copia):** derivados de BTC en Basis (§3.5), contexto macro (§1.2).
 
@@ -225,7 +225,7 @@ R por objetivo, riesgo por unidad y comprobación de T1 en `planes_rr.csv`.
 
 **Reglas de riesgo del conjunto:**
 - **Riesgo bruto abierto** = suma del riesgo nominal hasta el stop de todas las posiciones, **sin descontar correlaciones**. Dos posiciones del 1 % cuentan como 2 %. La correlación y las coberturas se informan aparte. En este régimen el máximo es **2 %**; prevalece sobre el límite general de [04](../04-escenarios.md) (5–6 %) porque **el límite más estricto siempre manda**.
-- **Tamaño** (`tools/bct.py:tamano_posicion`): unidades = mínimo entre (capital × riesgo %) / (riesgo por unidad + costes) y (capital × exposición máxima) / (precio × multiplicador). Ejemplo GLD con 10.000 € y 0,25 %: 25 € / 23,77 por unidad → **1 participación** (318 € de exposición). Ejemplo BTC A: 25 € / 6.500 por BTC → 0 unidades enteras; con fracciones serían 0,0038 BTC. La función avisa cuando el tamaño viable es cero.
+- **Tamaño** (`tools/openmarket.py:tamano_posicion`): unidades = mínimo entre (capital × riesgo %) / (riesgo por unidad + costes) y (capital × exposición máxima) / (precio × multiplicador). Ejemplo GLD con 10.000 € y 0,25 %: 25 € / 23,77 por unidad → **1 participación** (318 € de exposición). Ejemplo BTC A: 25 € / 6.500 por BTC → 0 unidades enteras; con fracciones serían 0,0038 BTC. La función avisa cuando el tamaño viable es cero.
 - **Riesgo planificado ≠ pérdida máxima:** un stop no garantiza el precio de ejecución ([SEC](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-15)). Ver el procedimiento de *gap* en [04](../04-escenarios.md).
 - **Eventos:** nóminas 8-ene, IPC 13-ene y FOMC 26–27-ene-2027: reducir el tamaño a la mitad antes de cada uno.
 

@@ -1,6 +1,6 @@
-"""Basis Charts Trade · utilidades de análisis (fuente canónica de los ejemplos de docs/03).
+"""Openmarket · utilidades de análisis (fuente canónica de los ejemplos de docs/03).
 
-Estado: código educativo con pruebas automáticas de casos de borde (tests/test_bct.py).
+Estado: código educativo con pruebas automáticas de casos de borde (tests/test_openmarket.py).
 No es una herramienta de ejecución de órdenes ni garantiza resultados.
 
 Convenciones obligatorias

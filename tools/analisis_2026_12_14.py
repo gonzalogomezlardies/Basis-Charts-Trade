@@ -10,7 +10,7 @@ import numpy as np, pandas as pd
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "tools"))
-import bct  # noqa: E402
+import openmarket  # noqa: E402
 
 SNAP = RAIZ / "data/snapshots/2026-12-14"
 OUT = RAIZ / "docs/analisis/datos/2026-12-14"
@@ -26,7 +26,7 @@ def cargar(t, ajuste):
     d = pd.read_csv(SNAP / META["series"][t][ajuste]["archivo"], index_col=0, parse_dates=True)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        d, inf = bct.validar_ohlcv(d, permitir_precios_no_positivos=(t == "CL=F"))
+        d, inf = openmarket.validar_ohlcv(d, permitir_precios_no_positivos=(t == "CL=F"))
     return d.loc[:CORTE], inf
 
 
@@ -51,7 +51,7 @@ for t in UNIVERSO:
         "vs_sma200_ajustado_pct": 100 * (ca.iloc[-1] / ca.rolling(200).mean().iloc[-1] - 1),
         "ret_63_sesiones_ajustado_pct": 100 * (ca.iloc[-1] / ca.iloc[-64] - 1),
         "ret_252_sesiones_ajustado_pct": 100 * (ca.iloc[-1] / ca.iloc[-253] - 1),
-        "vol_anual_1a_pct": 100 * ca.pct_change().tail(bct.PERIODOS_POR_ANIO[CAL[t]]).std() * np.sqrt(bct.PERIODOS_POR_ANIO[CAL[t]]),
+        "vol_anual_1a_pct": 100 * ca.pct_change().tail(openmarket.PERIODOS_POR_ANIO[CAL[t]]).std() * np.sqrt(openmarket.PERIODOS_POR_ANIO[CAL[t]]),
         "calendario": CAL[t],
     })
 regimen = pd.DataFrame(filas)
@@ -74,27 +74,27 @@ for t in SELECCION + ["UUP"]:
     q, _ = cargar(t, "cotizado")
     c = q.Close
     w, m = remuestrear(q, "W-FRI"), remuestrear(q, "ME")
-    sw_w, sw_m = bct.swings_confirmados(w, 13), bct.swings_confirmados(m, 6)
+    sw_w, sw_m = openmarket.swings_confirmados(w, 13), openmarket.swings_confirmados(m, 6)
     ult = c.iloc[-1]
     niveles[t] = {
         "ultimo": ult, "fecha": str(c.index[-1].date()),
         "ultima_semana_cerrada": str(w.index[-1].date()), "ultimo_mes_cerrado": str(m.index[-1].date()),
         "sma50": c.rolling(50).mean().iloc[-1], "sma100": c.rolling(100).mean().iloc[-1], "sma200": c.rolling(200).mean().iloc[-1],
-        "ema21": bct.ema(c, 21).iloc[-1], "sma40_semanal": w.Close.rolling(40).mean().iloc[-1],
-        "atr14_diario": bct.atr(q).iloc[-1], "atr14_semanal": bct.atr(w).iloc[-1],
-        "rsi14_semanal": bct.rsi(w.Close).iloc[-1],
+        "ema21": openmarket.ema(c, 21).iloc[-1], "sma40_semanal": w.Close.rolling(40).mean().iloc[-1],
+        "atr14_diario": openmarket.atr(q).iloc[-1], "atr14_semanal": openmarket.atr(w).iloc[-1],
+        "rsi14_semanal": openmarket.rsi(w.Close).iloc[-1],
         "max_cierre": c.max(), "max_intradia": q.High.max(), "fecha_max": str(q.High.idxmax().date()),
         "swings_semanales_13_confirmados": [
             {"tipo": r.tipo, "fecha": str(r.fecha_extremo.date()), "precio": round(r.precio, 4), "confirmado": str(r.fecha_confirmacion.date())}
             for r in sw_w[sw_w.fecha_extremo >= w.index[-1] - pd.Timedelta(days=1500)].itertuples()],
-        "provisionales_semanal_13": {k: [str(v[0].date()), round(v[1], 4)] for k, v in bct.extremos_provisionales(w, 13).items()},
+        "provisionales_semanal_13": {k: [str(v[0].date()), round(v[1], 4)] for k, v in openmarket.extremos_provisionales(w, 13).items()},
     }
     # Fibonacci macro en escala LOG: último mínimo mensual confirmado (orden 6) antes del máximo → máximo intradía
     mins = sw_m[(sw_m.tipo == "minimo") & (sw_m.fecha_extremo < q.High.idxmax())]
     if len(mins):
         base = mins.iloc[-1]
         niveles[t]["fib_macro_log"] = {"desde": [str(base.fecha_extremo.date()), base.precio], "hasta": [niveles[t]["fecha_max"], q.High.max()],
-                                       "niveles": {str(k): round(v, 4) for k, v in bct.fib_retrocesos(base.precio, q.High.max(), "log").items()}}
+                                       "niveles": {str(k): round(v, 4) for k, v in openmarket.fib_retrocesos(base.precio, q.High.max(), "log").items()}}
 
 # ------------------------------------------------------------------ 4. planes: R con rango de entrada y salida estándar
 # Regla del proyecto (docs/04 §0): R ponderado con fracciones IGUALES entre los objetivos del plan,
@@ -124,10 +124,10 @@ for p in PLANES:
     e_peor = p["entrada"][1] if p["lado"] == "largo" else p["entrada"][0]
     e_mejor = p["entrada"][0] if p["lado"] == "largo" else p["entrada"][1]
     fr = [1 / len(p["objetivos"])] * len(p["objetivos"])
-    r_obj = [(round(bct.r_multiplo(e_peor, p["stop"], o, p["lado"]), 2), round(bct.r_multiplo(e_mejor, p["stop"], o, p["lado"]), 2)) for o in p["objetivos"]]
-    rp_peor = bct.r_ponderado(e_peor, p["stop"], p["objetivos"], fr, p["lado"])
-    rp_mejor = bct.r_ponderado(e_mejor, p["stop"], p["objetivos"], fr, p["lado"])
-    t1_ok = all(bct.r_multiplo(e, p["stop"], p["objetivos"][0], p["lado"]) > 0 for e in p["entrada"])
+    r_obj = [(round(openmarket.r_multiplo(e_peor, p["stop"], o, p["lado"]), 2), round(openmarket.r_multiplo(e_mejor, p["stop"], o, p["lado"]), 2)) for o in p["objetivos"]]
+    rp_peor = openmarket.r_ponderado(e_peor, p["stop"], p["objetivos"], fr, p["lado"])
+    rp_mejor = openmarket.r_ponderado(e_mejor, p["stop"], p["objetivos"], fr, p["lado"])
+    t1_ok = all(openmarket.r_multiplo(e, p["stop"], p["objetivos"][0], p["lado"]) > 0 for e in p["entrada"])
     riesgo_pct = abs(e_peor - p["stop"]) / e_peor * 100
     filas_plan.append({**{k: p[k] for k in ("id", "vehiculo", "lado", "gatillo", "stop")},
                        "entrada_rango": f"{p['entrada'][0]}–{p['entrada'][1]}", "objetivos": p["objetivos"],

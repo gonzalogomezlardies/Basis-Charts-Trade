@@ -1,4 +1,4 @@
-# Basis Charts Trade — README de apoyo al proyecto
+# Openmarket — README de apoyo al proyecto
 
 Este README es la **guía de apoyo y referencia** de todo el proyecto: qué marcar en un gráfico, quién y cómo lo hacía mejor, qué fórmulas y herramientas usar y cómo actuar en cada escenario. Cualquier análisis de gráficos del proyecto debe apoyarse en estos documentos.
 
@@ -19,13 +19,13 @@ Este README es la **guía de apoyo y referencia** de todo el proyecto: qué marc
 |---|---|
 | [docs/01-marcaciones-grafico.md](docs/01-marcaciones-grafico.md) | **Catálogo completo de marcas**: suelos (históricos, antiguos, nuevos, dobles…), techos, líneas, todas las medias móviles, volumen, VWAP/Volume Profile, **Fibonacci completo (cuántos, dónde, cuándo)**, Gann, pitchfork, Elliott, Wyckoff, todas las velas, patrones, indicadores, pivotes, SMC, contexto, eventos, multi-temporalidad, protocolo del "gráfico ultra definido" y **qué marca cada uno de los 10 inversores** |
 | [docs/02-inversores.md](docs/02-inversores.md) | **Los 10 inversores**: historial, grandezas, fracasos, estilo, decisiones, lecciones |
-| [docs/03-quant-formulas-herramientas.md](docs/03-quant-formulas-herramientas.md) | **Quant finance aplicada**: conexión a Yahoo Finance y otras fuentes, ejemplos de Python cuyo código canónico está en [`tools/bct.py`](tools/bct.py) con pruebas automáticas de casos de borde en [`tests/`](tests/test_bct.py), fórmulas (rendimientos, riesgo, tamaño, series temporales, volatilidad, opciones, carteras, ML) y **cuándo usar cada una** |
+| [docs/03-quant-formulas-herramientas.md](docs/03-quant-formulas-herramientas.md) | **Quant finance aplicada**: conexión a Yahoo Finance y otras fuentes, ejemplos de Python cuyo código canónico está en [`tools/openmarket.py`](tools/openmarket.py) con pruebas automáticas de casos de borde en [`tests/`](tests/test_openmarket.py), fórmulas (rendimientos, riesgo, tamaño, series temporales, volatilidad, opciones, carteras, ML) y **cuándo usar cada una** |
 | [docs/04-escenarios.md](docs/04-escenarios.md) | **Cómo actuar** ante 24 escenarios de mercado, de posición y psicológicos; checklist y plantilla del plan |
 | [docs/05-niveles-analisis.md](docs/05-niveles-analisis.md) | **Niveles de análisis 1 / 2 / 3** y qué incluye cada uno |
 | [docs/06-junta-directiva.md](docs/06-junta-directiva.md) | **La Junta Directiva**: los 10 inversores como consejo de consulta. Repite fichas y marcaciones y añade por cada uno **cómo decide** (entrada, tamaño, stop, salida, cuándo no operar), **su carácter y cómo te habla**, qué te preguntaría y qué te reprocharía; roles, voto, mapas de acuerdos/desacuerdos y protocolo de comité de riesgo |
 | [docs/analisis/2026-12-15-junta-5-mercados.md](docs/analisis/2026-12-15-junta-5-mercados.md) | **Análisis de cinco mercados con elementos de nivel 3** (SPY, DXY/UUP, TLT, oro, Bitcoin), corregido tras la auditoría: datos congelados y reproducibles, capas no verificadas declaradas, planes con R calculado a la peor entrada y vetos registrados. Resultado: ninguna posición; dos alertas vetadas por régimen |
 | [docs/auditoria/2026-12-15-cierre.md](docs/auditoria/2026-12-15-cierre.md) | **Registro de cierre de la auditoría** (40 hallazgos): archivo, cambio, evidencia y prueba de aceptación por ID |
-| [tools/](tools/) · [tests/](tests/) · [data/snapshots/](data/snapshots/2026-12-14/METADATA.json) | Código canónico (`bct.py`), script que reproduce el análisis de dic-2026, pruebas automáticas y copia congelada de datos |
+| [tools/](tools/) · [tests/](tests/) · [data/snapshots/](data/snapshots/2026-12-14/METADATA.json) | Código canónico (`openmarket.py`), script que reproduce el análisis de dic-2026, pruebas automáticas y copia congelada de datos |
 | [CLAUDE.md](CLAUDE.md) | Instrucciones para que Claude aplique estos niveles y reglas en este repositorio |
 
 ## Los 10 inversores de referencia
@@ -87,11 +87,11 @@ python tools/analisis_2026_12_14.py        # reproduce las tablas del análisis 
 
 ```python
 import sys; sys.path.insert(0, "tools")
-from bct import descargar
+from openmarket import descargar
 df, informe = descargar("AAPL", ajuste="cotizado", inicio="2015-01-01")  # 'ajustado' para rendimientos
 ```
 
-Indicadores, swings causales, dobles suelos, Fibonacci lineal/log, perfil aproximado (no es Volume Profile), pivotes, R con signo, tamaño y métricas de riesgo: [`tools/bct.py`](tools/bct.py), explicado en [docs/03](docs/03-quant-formulas-herramientas.md#2-código-base). `yfinance` es **no oficial**: valida los datos críticos con otra fuente.
+Indicadores, swings causales, dobles suelos, Fibonacci lineal/log, perfil aproximado (no es Volume Profile), pivotes, R con signo, tamaño y métricas de riesgo: [`tools/openmarket.py`](tools/openmarket.py), explicado en [docs/03](docs/03-quant-formulas-herramientas.md#2-código-base). `yfinance` es **no oficial**: valida los datos críticos con otra fuente.
 
 ## Estado
 
