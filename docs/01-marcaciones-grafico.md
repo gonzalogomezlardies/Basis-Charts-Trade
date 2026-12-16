@@ -591,14 +591,14 @@ Orden recomendado (de lo general a lo particular). Cada paso indica el nivel de 
 1. **Contexto** (N2, N3): índice, sector, VIX, RS.
 2. **Marco mensual** (N3): ATH/ATL, ciclos, Fib macro, suelos y techos históricos.
 3. **Marco semanal** (N2, N3): tendencia, S/R mayores, MAs semanales, patrones.
-4. **Marco diario** (N1, N2, N3): estructura HH/HL, S/R, MAs, volumen, tendencia, velas de la última semana.
-5. **Suelos:** históricos → antiguos → nuevos → HL/LL → dobles/triples. (N1: últimos 2–3; N2: 4–6; N3: todos los relevantes).
+4. **Marco diario** (N1, N2, N3): estructura HH/HL, S/R, SMA 200 (N1) y resto de MAs/volumen (N2+), tendencia, velas de la última semana.
+5. **Suelos:** históricos → antiguos → nuevos → HL/LL → dobles/triples. (N1: los relevantes y confirmados, máx. 12–15 elementos en total; N2: 4–6 zonas con toques; N3: todos los relevantes).
 6. **Techos:** igual.
-7. **Medias móviles** (N1: 50/200; N2: +21 EMA y 10/40 semanal; N3: cinta y variantes).
-8. **Volumen** (N1: barras + MA; N2: + OBV/CMF; N3: + AVWAP, RVOL y VPVR/POC/VAH/VAL **solo con datos precio-volumen reales**; si no, "no disponible").
+7. **Medias móviles** (N1: solo SMA 200; N2: + 50 SMA, 21 EMA y 10/40 semanal; N3: cinta y variantes).
+8. **Volumen** (N1: sin interpretar; N2: barras + MA y OBV/CMF; N3: + AVWAP, RVOL y VPVR/POC/VAH/VAL **solo con datos precio-volumen reales**; si no, "no disponible").
 9. **Fibonacci** (N1: 0 o 1; N2: 2–3; N3: 4–6 con clusters).
 10. **Patrones y velas** (N2: patrones principales y velas de las zonas clave; N3: todos).
-11. **Indicadores** (N1: RSI; N2: RSI + MACD o ADX; N3: 3 con divergencias).
+11. **Indicadores** (N1: ninguno aparte de la SMA 200; N2: RSI + MACD o ADX; N3: 3 con divergencias).
 12. **Marcos menores de entrada** (N3).
 13. **Eventos y fundamentales** (N2: próximos earnings/eventos; N3: todo).
 14. **Escenarios y plan** (siempre, con la regla de precedencia de [05](05-niveles-analisis.md)): **N1** = una línea de escenario alternativo + invalidación (sin R:R preciso si no hay plan); **N2** = escenario principal y alternativo con niveles; **N3** = tres escenarios desarrollados. Cuando haya varios escenarios: mismo horizonte, evento de resolución (p. ej. primer cierre semanal más allá de X antes de una fecha) y condiciones mutuamente excluyentes; sin porcentajes salvo calibración. Si hay plan, R:R según [04 §0](04-escenarios.md).

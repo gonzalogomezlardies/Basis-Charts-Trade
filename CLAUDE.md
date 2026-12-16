@@ -14,6 +14,7 @@ Los documentos en `docs/` son la referencia de este proyecto:
 ## Niveles de análisis
 Cuando el usuario pida un "análisis" de un gráfico/activo:
 - **Nivel 1 (simple), 2 (medio) o 3 (completo)** según lo indicado ("nivel 2", "simple", "medio", "completo"). Aplica exactamente las capas de `docs/05-niveles-analisis.md`.
+- **Nivel 1 = SMA 200 (único indicador) + estructura de precio** (suelos, techos, línea, cajas/flips, 1 Fibonacci; ≤ 12–15 elementos). Si la SMA 200 no tiene ≥ 200 barras: "no disponible".
 - Si no indica nivel, usa el **2** y dilo en una línea.
 - Cada nivel incluye al anterior.
 

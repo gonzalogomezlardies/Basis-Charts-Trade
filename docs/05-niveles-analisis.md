@@ -18,31 +18,40 @@ Cada nivel **incluye** el anterior.
 
 ---
 
-## Nivel 1 — Simple
+## Nivel 1 — Simple (una SMA 200 + estructura de precio)
 
 **Marcos:** diario (+ semanal solo para el sesgo).
 
+**Un solo indicador: la SMA 200 diaria** (filtro de régimen). Necesita ≥ 200 barras; si no hay, se escribe "no disponible" y se sigue solo con la estructura. Sin RSI, sin otras medias y sin indicadores de volumen calculados (las barras de volumen nativas del gráfico pueden estar visibles, pero no se interpretan en N1).
+
 | Capa | Qué incluye |
 |---|---|
+| Indicador | SMA 200: valor, pendiente y distancia del precio (%) |
 | Tendencia | Alcista / bajista / lateral (HH-HL / LH-LL) |
-| Niveles | Los 2–3 soportes y resistencias más cercanos (zonas) y el último suelo/techo |
-| Medias | 50 y 200 SMA (posición del precio y pendiente) |
-| Volumen | Barras + media; ¿volumen creciente o decreciente en el último movimiento? |
-| Momentum | RSI(14) de Wilder (zona y divergencia evidente). Primeras 42 barras = sin señal; serie plana = 50 ([03 §2.2](03-quant-formulas-herramientas.md#22-indicadores-básicos)) |
+| Suelos y techos | Los **relevantes y confirmados** (históricos, antiguos, nuevos, HL/LL); los no confirmados, rotulados "provisional" |
+| Línea de tendencia | La principal (1), solo si la respetan ≥ 2 toques |
+| Cajas y flips | Zonas (no líneas) de S/R, incluidos soportes rotos que pasan a resistencia (y viceversa) |
+| Fibonacci | 1: swing principal evidente, en la misma escala que el gráfico. Da **zonas de reacción**, no precios objetivo |
 | Velas | Última vela relevante (si hay) |
-| Fibonacci | 0–1 (solo el swing principal si es evidente) |
 | Resultado | **Sesgo** (alcista/neutro/bajista), **nivel de invalidación**, **escenario alternativo** (una línea), **siguiente zona clave** |
 | Riesgo | Aviso estándar de riesgo |
+
+**Reglas de legibilidad (N1):** máximo **12–15 elementos** visibles (cajas, flechas de swing, línea, Fibonacci); sin texto superpuesto; swings provisionales en gris. Los swings se marcan con las reglas de confirmación de [03](03-quant-formulas-herramientas.md) y se conserva la versión con fecha, para no caer en sesgo de retrospectiva ([01 §20](01-marcaciones-grafico.md#20-errores-típicos)).
+
+**Aprobación de la junta (16-dic-2026, simulación de estilos, no asesoramiento):** 5 a favor y 1 en contra (Raschke, que prefiere la EMA 21 para swing). Condiciones: ≤ 15 elementos, un solo Fibonacci y "no disponible" si la SMA 200 no tiene historia. Advertencia de Soros (abogado del diablo): marcar todos los swings con el gráfico ya hecho favorece el sesgo de retrospectiva.
 
 **Formato de salida:**
 ```
 Activo | Marco | Sesgo
-Tendencia: ...
-Soportes: ... Resistencias: ...
-MAs / Volumen / RSI: ...
+SMA 200: valor, pendiente, distancia del precio
+Techos: ... Suelos: ... (confirmados / provisionales)
+Línea de tendencia: ...
+Cajas y flips: ...
+Fibonacci (swing X→Y, escala): zonas de reacción ...
 Invalidación: ...
 Escenario alternativo (una línea, con su nivel): ...
-Fuente y fecha de los datos: ...
+Siguiente zona clave: ...
+Fuente y fecha de los datos (y retraso si se conoce): ...
 Conclusión en 2 líneas
 ```
 
@@ -56,10 +65,12 @@ Todo lo del Nivel 1, más:
 
 | Capa | Qué incluye |
 |---|---|
+| Medias y volumen | 50 SMA y 21 EMA (la SMA 200 ya viene de N1); barras de volumen + media (¿creciente o decreciente en el último movimiento?) |
+| Momentum | RSI(14) de Wilder (zona y divergencia evidente). Primeras 42 barras = sin señal; serie plana = 50 ([03 §2.2](03-quant-formulas-herramientas.md#22-indicadores-básicos)) |
 | Contexto | Índice de referencia, sector, VIX/tipos si relevante; fuerza relativa básica |
 | Estructura | Todos los swings relevantes con etiquetas (HH/HL/LH/LL); suelos nuevos y antiguos relevantes; dobles suelos/techos |
 | S/R | 4–6 zonas con nº de toques y marco; niveles flip; gaps abiertos |
-| Medias | 21 EMA, 50/200 SMA, 10/40 semanal (40 semanas ≈ 200 días; no confundir con 200 semanas) |
+| Medias | 10/40 semanal (40 semanas ≈ 200 días; no confundir con 200 semanas) |
 | Volumen | + OBV o CMF; VWAP anclado (1–2: último swing y último evento) |
 | Fibonacci | 2–3: retroceso del swing actual + extensiones de objetivo + Fib del swing mayor |
 | Patrones | Patrón de gráfico principal (triángulo, base, cuña, HCH…) y velas en zonas clave |
@@ -109,13 +120,16 @@ Todo lo del Nivel 2, más:
 | Capa | N1 | N2 | N3 |
 |---|:-:|:-:|:-:|
 | Tendencia y estructura básica | ✓ | ✓ | ✓ |
-| S/R cercanos (2–3) | ✓ | | |
-| S/R completo (4–6 / todos) | | ✓ | ✓ |
-| Suelos/techos históricos y antiguos | | parcial | ✓ |
+| Cajas y flips (S/R en zonas, ≤ 5) | ✓ | | |
+| S/R completo (4–6 / todos, con nº de toques) | | ✓ | ✓ |
+| Suelos/techos relevantes y confirmados | ✓ | ✓ | ✓ |
+| Suelos/techos históricos y antiguos (todos) | | parcial | ✓ |
+| Línea de tendencia principal | ✓ | ✓ | ✓ |
 | Dobles/triples suelos | | ✓ | ✓ |
-| MAs 50/200 | ✓ | ✓ | ✓ |
-| Otras MAs / cinta / Ichimoku | | EMA 21 | ✓ |
-| Volumen básico | ✓ | ✓ | ✓ |
+| SMA 200 (único indicador de N1) | ✓ | ✓ | ✓ |
+| SMA 50 / EMA 21 | | ✓ | ✓ |
+| Otras MAs / cinta / Ichimoku | | | ✓ |
+| Volumen básico (barras + media) | | ✓ | ✓ |
 | OBV/CMF | | ✓ | ✓ |
 | AVWAP | | 1–2 | 3–4 |
 | Volume Profile (solo con datos reales) | | opcional | ✓ o "no disponible" |
@@ -124,7 +138,7 @@ Todo lo del Nivel 2, más:
 | Elliott / Wyckoff | | | ✓ |
 | Velas | última | zonas clave | todas relevantes |
 | Patrones de gráfico | | principal | todos |
-| Indicadores | RSI | RSI + MACD/ADX | 3 con divergencias |
+| Indicadores | solo SMA 200 | + RSI + MACD/ADX | 3 con divergencias |
 | Marcos | D (+W) | W + D (+4H/1H) | M + W + D + 4H + 1H |
 | Contexto de mercado/sector | | ✓ | ✓ + macro |
 | Eventos / earnings | | próximos | todos + opciones |
