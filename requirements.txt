@@ -1,0 +1,6 @@
+# Versiones con las que se ejecutaron tools/ y tests/ (dic-2026)
+numpy==2.5.3
+pandas==3.0.5
+pytest
+# solo para descargar datos nuevos (no necesario para reproducir la copia congelada):
+yfinance==1.8.0

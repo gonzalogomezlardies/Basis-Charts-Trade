@@ -1,0 +1,8 @@
+id,vehiculo,lado,gatillo,stop,entrada_rango,objetivos,R_por_objetivo_peor_mejor,R_ponderado_peor,R_ponderado_mejor,riesgo_por_unidad_pct_peor,T1_valido,pasa_regla
+SPY-L,SPY,largo,cierre semanal > SMA200 diaria,685.0,735.39–745.0,[np.float64(781.62)],"[(np.float64(0.61), np.float64(0.92))]",0.61,0.92,8.05,True,False
+SPY-C,SPY,corto,"cierre semanal < 686,75 (mínimo provisional 20-nov)",712.0,675.0–686.75,[629.28],"[(1.24, 2.28)]",1.24,2.28,5.48,True,False
+UUP-L,UUP,largo,retroceso a SMA50–EMA21 de UUP con vela de rechazo,28.1,29.37–29.83,[30.76],"[(np.float64(0.54), np.float64(1.09))]",0.54,1.09,5.8,True,False
+TLT-L,TLT,largo,retroceso a SMA50–EMA21 con vela de rechazo,76.0,80.43–80.99,"[87.79, 90.86]","[(np.float64(1.36), np.float64(1.66)), (np.float64(1.98), np.float64(2.35))]",1.67,2.01,6.16,True,False
+GLD-L,GLD,largo,"barrido bajo 313,96 y cierre semanal de vuelta por encima (spring)",294.23,313.96–318.0,"[np.float64(359.04), np.float64(396.2), 429.42]","[(np.float64(1.73), np.float64(2.28)), (np.float64(3.29), np.float64(4.17)), (np.float64(4.69), np.float64(5.85))]",3.23,4.1,7.47,True,True
+BTC-A,BTC-USD,largo,zona actual 44.000–46.000 con vela de rechazo,39500.0,44000.0–46000.0,"[np.float64(52231.0), np.float64(63643.0), 73750.07]","[(np.float64(0.96), np.float64(1.83)), (np.float64(2.71), np.float64(4.37)), (4.27, 6.61)]",2.65,4.27,14.13,True,True
+BTC-B,BTC-USD,largo,cierre semanal > EMA21 diaria,44432.0,52231.0–54000.0,"[np.float64(63643.0), 73750.07]","[(np.float64(1.01), np.float64(1.46)), (np.float64(2.06), np.float64(2.76))]",1.54,2.11,17.72,True,False
